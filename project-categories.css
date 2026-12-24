@@ -1,0 +1,34 @@
+/* Project categories: shared desktop and mobile listing styles. */
+.works .work > h2.has-project-category {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  row-gap: 2px;
+}
+.works .work > h2 .project-category {
+  font-size: calc(1em - 6.5px);
+  font-weight: 400;
+  line-height: inherit;
+  color: #000;
+  opacity: 0.4;
+  white-space: nowrap;
+}
+
+/* Narrow touch layouts: keep the category beside its project whenever it fits,
+   allow wrapping without widening the page at 320px. Desktop is unchanged. */
+@media (max-width:800px) {
+  .mobile-shell .works .work > h2.has-project-category {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .mobile-shell .works .work > h2 .project-name,
+  .mobile-shell .works .work > h2 .project-category {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+  .mobile-shell .works .work > h2 .project-category {
+    white-space: normal;
+  }
+}

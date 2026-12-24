@@ -1,0 +1,106 @@
+/* Mobile-only editorial and interface layer. All authored artwork and the
+   independent INNI game retain their own styles. Load after page styles. */
+@media (max-width:800px) {
+  :root {
+    --grid-mobile-edge:14px;
+    --fs-name:20px; --lh-name:24px;
+    --fs-heading:18px; --lh-heading:22px;
+    --fs-title:18px; --lh-title:22px;
+    --fs-body:14px; --lh-body:19px; --lh-software:19px;
+    --fs-meta:14px; --lh-meta:19px;
+    --fs-small:14px; --lh-small:18px;
+    --fs-control:14px; --lh-control:18px;
+    --card-spacing:var(--s12);
+    --mobile-copy-line:19px;
+    --mobile-header-row:calc(53 * clamp(.85px,calc(100vw / 411),1.25px));
+    --mobile-header-total:calc(env(safe-area-inset-top,0px) + var(--mobile-header-row));
+    --mobile-section-gap:var(--s24);
+  }
+  /* Do not clip the scroll root: sticky headers and native swipe galleries
+     must continue to work. All full-bleed media retain their own dimensions. */
+  html:is(.mobile-shell-root,.cv-mobile-root) {scroll-padding-top:var(--mobile-header-total);}
+  :is(.mobile-shell,.cv-mobile-page) {--mobile-gutter:var(--grid-mobile-edge);}
+  .mobile-shell .mobile-sticky-header,
+  .cv-page.cv-mobile-page .cv-header {height:var(--mobile-header-total);min-height:0;align-items:center;}
+  .mobile-shell .mobile-sticky-header .mobile-name,
+  .cv-page.cv-mobile-page .cv-header .cv-back {font:400 var(--fs-name)/var(--lh-name) var(--interface-font);}
+  .cv-page.cv-mobile-page .cv-header .cv-back {height:var(--mobile-header-row);text-decoration:none!important;}
+  .mobile-shell .mobile-sticky-header .mobile-links,
+  .cv-page.cv-mobile-page .cv-header .cv-links {font:400 var(--fs-small)/var(--lh-small) var(--interface-font);}
+  /* Catalogue; leave the green panel height and interactive text scale alone. */
+  .mobile-shell .sidebar > .mobile-menu-toggle {justify-content:space-between;}
+  .mobile-shell .sidebar > .mobile-menu-toggle::after {flex:none;margin-left:auto;}
+  .mobile-shell .works {--project-gap:var(--s48);padding-inline:var(--mobile-gutter);}
+  .mobile-shell .works .work h2 {margin:0 0 var(--card-spacing);}
+  .mobile-shell .works .work .caption {margin:var(--card-spacing) 0 0;}
+  .mobile-shell .works .work .caption p {font:400 var(--fs-body)/var(--lh-body) var(--interface-font);}
+  /* Original visual track/knob geometry; expand hit area without adding
+     height to the grid row or moving the type controls. */
+  .mobile-shell .profile .type-controls {font:400 var(--fs-control)/var(--lh-control) var(--interface-font);grid-template-columns:max-content max-content max-content minmax(0,1fr);}
+  .mobile-shell .profile .type-controls select {font:inherit;max-width:100%;}
+  .mobile-shell .profile .type-controls input[type="range"] {height:44px;margin-block:calc((21.59 * var(--m) - 44px) / 2);touch-action:pan-y;}
+  @media (max-width:360px) {
+    .mobile-shell .profile .type-controls {--type-control-gap:6px;--type-group-gap:12px;}
+  }
+  /* CV: preserve DOM order and the transparent studies wrapper. */
+  .cv-resume-page .cv-grid {grid-template-columns:minmax(0,1fr);gap:var(--s32);padding-inline:var(--mobile-gutter);font:400 var(--fs-body)/var(--lh-body) var(--interface-font);}
+  .cv-resume-page .cv-grid :is(h1,h2) {font:400 var(--fs-title)/var(--lh-title) var(--interface-font);margin:0 0 var(--card-spacing);}
+  .cv-resume-page .cv-grid :is(h3,p,ul,li,a),
+  .cv-resume-page .cv-grid :is(.cv-description,.cv-bio),
+  .cv-resume-page .cv-grid .cv-job > p:not(.cv-description),
+  .cv-resume-page .cv-grid .cv-education article > p,
+  .cv-resume-page .cv-grid .cv-software ul,
+  .cv-resume-page .cv-grid .cv-contacts a {font:400 var(--fs-body)/var(--lh-body) var(--interface-font);}
+  .cv-resume-page .cv-grid .cv-contacts {margin:var(--s32) 0 0;}
+  .cv-resume-page .cv-grid .cv-contacts h2 {margin-bottom:var(--card-spacing);}
+  .cv-resume-page .cv-grid :is(.cv-job,.cv-education article) {margin:0 0 var(--s24);max-width:100%;}
+  .cv-resume-page .cv-grid :is(.cv-job,.cv-education article):last-child {margin-bottom:0;}
+  .cv-resume-page .cv-grid .cv-job .cv-description {margin-top:var(--s8);}
+  /* Archive: two native grid columns and unchanged wide-tile spans. */
+  .archive-page .archive-main {padding-inline:var(--mobile-gutter);grid-template-columns:minmax(0,1fr);gap:var(--s24);}
+  .archive-page .archive-main .archive-intro h1 {font:400 var(--fs-title)/var(--lh-title) var(--interface-font);margin-bottom:var(--card-spacing);}
+  .archive-page .archive-main .archive-intro .cv-bio {font:400 var(--fs-body)/var(--lh-body) var(--interface-font);}
+  .archive-page .archive-info strong {font-weight:400;}
+  .archive-page .archive-gallery {width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s8);margin:0;}
+  /* Case editorial sections, not custom type specimens or graphic captions. */
+  body.zebra-project-page .zebra-desktop-case > .zebra-copy,
+  body.zebra-project-page .zebra-desktop-case > .zebra-copy:has(>h1.zebra-section-name),
+  .inni-project-page :is(.inni-overview,.inni-case-copy),
+  .inni-project-page .inni-color-screen .inni-case-copy {
+    padding:var(--mobile-section-gap) var(--mobile-gutter);
+    height:auto;min-height:0;gap:var(--mobile-section-gap);
+    grid-template-columns:minmax(0,1fr);align-content:start;align-items:start;
+  }
+  .zebra-project-page .zebra-desktop-case .zebra-copy :is(h1,h2),
+  .inni-project-page :is(.inni-overview h1,.inni-overview-item h2,.inni-case-copy h2,.inni-case-copy h3) {font:400 var(--fs-title)/var(--lh-title) var(--interface-font);margin:0;}
+  .zebra-project-page .zebra-desktop-case .zebra-copy p,
+  body.inni-project-page :is(.inni-overview .inni-overview-item p,.inni-case-copy p) {font:400 var(--fs-body)/var(--lh-body) var(--interface-font);margin:var(--card-spacing) 0 0;}
+  body.zebra-project-page .zebra-desktop-case > .zebra-copy:has(>h1.zebra-section-name),
+  .inni-project-page .inni-overview {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .zebra-project-page .zebra-copy:has(>h1) > :is(h1,.zebra-goal),
+  .inni-project-page .inni-overview > :nth-child(-n+3) {grid-column:1/-1;}
+  .zebra-project-page .zebra-copy:has(>h1) > .zebra-role,
+  .inni-project-page .inni-overview > :nth-child(4) {grid-column:1;}
+  .zebra-project-page .zebra-copy:has(>h1) > .zebra-time,
+  .inni-project-page .inni-overview > :nth-child(5) {grid-column:2;}
+  /* Both Team headings currently have no content. If content is added later,
+     this selector stops hiding the INNI wrapper. Zebra's final bare heading
+     is hidden until a following content element is added. */
+  .zebra-project-page .zebra-time > .zebra-team:last-child,
+  .inni-project-page .inni-overview-team:not(:has(> :not(h2))) {display:none;}
+  .inni-project-page .inni-overview > * {max-width:100%;min-width:0;}
+  .inni-project-page .inni-case-pearl-title {left:var(--mobile-gutter);}
+  /* The color panel's existing spacing and the authored visual gaps remain. */
+  .case-next-project {padding:var(--s32) var(--mobile-gutter);gap:var(--s24);}
+  .case-next-project .next-project-card h3 {margin-bottom:var(--card-spacing);}
+  /* Shared footer, including the consent link; keep the safe-area behavior. */
+  body:is(.mobile-shell,.cv-page) footer.bottom-bar,
+  body.cv-resume-page > footer.bottom-bar {
+    --footer-gutter:var(--grid-mobile-edge);
+    --footer-bottom-space:max(34px,env(safe-area-inset-bottom,0px));
+    --fs-small:12px;--lh-small:16px;
+    padding:var(--s16) max(var(--footer-gutter),env(safe-area-inset-right,0px)) var(--footer-bottom-space) max(var(--footer-gutter),env(safe-area-inset-left,0px));
+    font:400 var(--fs-small)/var(--lh-small) var(--interface-font);
+  }
+  body:is(.mobile-shell,.cv-page) footer.bottom-bar #pa-settings {font:inherit;overflow-wrap:anywhere;}
+}

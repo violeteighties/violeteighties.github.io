@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" class="selected-works-root mobile-shell-root">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-12vTLk8zTQBYCRMt9yYBLmqqED5UTQPm+4qlztYr4xA=' 'sha256-AlQnYup9B2yDF4JJccUZGe+3IWQs0cw4j3XQv+o+GYM=' 'sha256-n7j6Ps3AI41tAegIe3jxJfjh6d77kYprdrSmyDkJxpc='; script-src-attr 'none';"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#01ab3f" media="(max-width:800px)">
+<title>Vitya Simonov — Portfolio</title>
+<link rel="icon" href="images/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/png" href="images/favicon.png" sizes="561x561">
+<link rel="stylesheet" href="style.css?v=20261215-ui-1">
+<link rel="stylesheet" href="intro.css?v=perf-20261215-1">
+<style>
+.menu > .all-works[aria-current="page"]:not(:hover) { background: #E89BC5; }
+.menu > a:nth-child(2):not(:hover) { background: #79CBE4; }
+.menu > a:nth-child(3):not(:hover) { background: #FFBE45; }
+.menu > a:nth-child(4):not(:hover) { background: #A1A7EE; }
+</style>
+<link rel="stylesheet" href="selected-mobile.css?v=96">
+<script>try{if(!sessionStorage.getItem('portfolio-intro-seen'))document.documentElement.classList.add('intro-pending')}catch(e){if(!/\/(?:branding|cv|archive|projects|ai)\.html(?:$|[?#])/.test(document.referrer))document.documentElement.classList.add('intro-pending')}</script>
+<link rel="stylesheet" href="mobile-motion.css?v=92">
+<script src="mobile-motion.js?v=perf-20261215-1" defer></script>
+<link rel="stylesheet" href="portfolio-grid.css?v=20261215-ui-1">
+<link rel="stylesheet" href="portfolio-interface.css?v=20261215-controls-1">
+<link rel="stylesheet" href="portfolio-mobile-final.css?v=1" media="(max-width:800px)">
+<link rel="stylesheet" href="project-categories.css?v=20261221-mobile-1">
+<link rel="stylesheet" href="portfolio-about-safe-zone.css">
+<style>
+.work.sos .caption .award-level,
+.work.yandex .caption .award-level {
+  display: inline-block;
+  vertical-align: baseline;
+  padding: 2px;
+  line-height: 1;
+  color: #000;
+  white-space: nowrap;
+}
+.work.sos .caption .award-berlin { background-color: #AD0025; color: #fff; }
+.work.sos .caption .award-apple { background-color: #FF1B02; color: #fff; }
+.work.sos .caption .award-adcr { background-color: #000; color: #fff; }
+.work.yandex .caption .award-gold { background-color: #FFD700; }
+.work.yandex .caption .award-bronze { background-color: #CD7F32; }
+.mobile-shell .works .work .caption p br.mobile-caption-break { display: none; }
+@media (max-width: 800px) {
+  .mobile-shell .works .work .caption p br.mobile-caption-break { display: inline; }
+}
+</style>
+</head>
+<body class="selected-works-page mobile-shell">
+<div class="portfolio-intro" id="portfolioIntro" aria-hidden="true">
+  <div class="intro-composition">
+    <img class="intro-emblem" src="images/intro-emblem.svg" alt="" width="403" height="402" fetchpriority="high">
+    <div class="intro-track"><div class="intro-progress"></div></div>
+  </div>
+</div>
+<script src="intro.js?v=perf-20261215-1" defer></script>
+<script>setTimeout(function(){document.documentElement.classList.remove("intro-pending")},matchMedia("(max-width:800px)").matches?11500:4200)</script>
+<header class="mobile-only mobile-sticky-header" aria-label="Portfolio navigation">
+  <a class="mobile-name" href="index.html">Vitya Simonov</a>
+  <div class="mobile-links"><a href="cv.html">CV</a> / <a href="archive.html">Archive</a></div>
+</header>
+<div class="layout">
+  <aside class="sidebar" aria-label="Portfolio navigation">
+    <div class="profile">
+      <a class="name desktop-only" href="index.html">Vitya Simonov</a>
+      <div class="about-label">About me</div>
+      <h1 class="about-text" id="aboutText"><span>Graphic designer working across brand identities and visual systems, with a focus on typography, form and graphic experimentation. I explore how unconventional visual ideas can evolve into cohesive brand systems.</span></h1>
+      <button class="mobile-only mobile-controls-toggle" type="button" aria-label="Show or hide type controls" aria-expanded="true" aria-controls="typeControls"></button>
+      <div class="type-controls" id="typeControls"><label for="weight">Style</label><select id="weight" aria-label="Font style"><option value="400" selected>Regular</option><option value="500">Medium</option><option value="600">Semibold</option><option value="700">Bold</option></select><label for="size">Size</label><input id="size" type="range" min="30" max="70" value="48" aria-label="Text size"></div>
+    </div>
+    <button class="mobile-only mobile-menu-toggle" style="--mobile-active-color:#E89BC5" type="button" aria-expanded="false" aria-controls="mobileNavigation">Selected Works</button>
+    <nav class="menu mobile-section-nav" id="mobileNavigation"><a class="all-works" href="index.html" aria-current="page">Selected Works</a><a href="branding.html">Branding</a><a href="projects.html">KV &amp; Projects</a><a href="ai.html">Ai works</a></nav>
+  </aside>
+  <div class="main">
+    <header class="topbar"><div class="specialty">Branding, Typography &amp; Digital Design</div><div class="tags"><span>Commercial projects</span>, <span>independent work</span>, <span>experiments</span></div><div class="links"><a href="cv.html">CV</a> / <a href="archive.html">Archive</a></div></header>
+    <main class="works">
+      <article class="work zebra" id="zebra-hero"><h2 class="has-project-category"><span class="project-name">Zebra Hero</span> <span class="project-category">Brand Identity</span></h2><a class="media view-project-media" href="zebra.html" aria-label="Open Zebra Hero project"><video data-src="images/zebra-hero.m4v" poster="images/zebra-preview.png" autoplay muted loop playsinline preload="none" aria-label="Zebra Hero animated identity" data-portfolio-video></video><span class="coming-soon-label view-project-label" aria-hidden="true"><span>View project</span></span></a><div class="caption"><p>Contribution: in-house brand identity <br class="mobile-caption-break">for the creative agency</p></div></article>
+      <article class="work inni" id="inni"><h2 class="has-project-category"><span class="project-name">inni</span> <span class="project-category">Brand Identity</span></h2><a class="media view-project-media" href="inni.html" aria-label="Open inni project"><video data-src="images/inni.m4v" poster="images/inni-poster.jpg" autoplay muted loop playsinline preload="none" aria-label="inni animated pearl identity" data-portfolio-video></video><span class="coming-soon-label view-project-label" aria-hidden="true"><span>View project</span></span></a><div class="caption"><p>Contribution: full visual identity for a Pan-Asian concept store and media platform dedicated to Korean culture</p></div></article>
+      <article class="work filtr" id="filtr"><h2 class="has-project-category"><span class="project-name">Filtr</span> <span class="project-category">Brand Identity</span></h2><div class="media coming-soon-media" tabindex="0"><video data-src="images/filtr.m4v" poster="images/filtr-poster.jpg" autoplay muted loop playsinline preload="none" aria-label="Filtr animated identity" data-portfolio-video></video><span class="coming-soon-label">Coming soon</span></div><div class="caption"><p>Contribution: Full visual identity for a social media platform covering urban culture and lifestyle</p></div></article>
+      <article class="work yandex" id="yandex"><h2 class="has-project-category"><span class="project-name">Yandex</span> <span class="project-category">Digital Commercial</span></h2><div aria-label="Yandex project media" class="strip yandex-strip" tabindex="0"><div class="yandex-track"><div class="yandex-sequence"><video data-src="images/yandex-01.mp4" autoplay muted loop playsinline preload="none" aria-label="Yandex campaign video" width="960" height="540" poster="images/motion/yandex-01-still.webp" data-portfolio-video></video><img src="images/yandex-02.jpg" alt="Yandex × Soda Luv" width="1079" height="1080" loading="lazy" decoding="async"><img class="desktop-only" src="images/yandex-03.jpg" alt="Yandex recommendations campaign" width="1920" height="1080" loading="lazy" decoding="async"><img class="mobile-only mobile-yandex-portrait" src="images/yandex-03.webp" alt="Yandex recommendations campaign" width="155" height="194" loading="lazy" decoding="async"></div><div class="yandex-sequence" aria-hidden="true"><video data-src="images/yandex-01.mp4" autoplay muted loop playsinline preload="none" aria-hidden="true" width="960" height="540" poster="images/motion/yandex-01-still.webp" data-portfolio-video></video><img src="images/yandex-02.jpg" alt="" width="1079" height="1080" loading="lazy" decoding="async"><img src="images/yandex-03.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div></div></div><div class="caption"><p>Contribution: key visuals across multiple <br class="mobile-caption-break">formats, animation<br>Project Awards: <span class="award-level award-gold">Gold</span> at ADCR Awards (2026), <br class="mobile-caption-break"><span class="award-level award-bronze">Bronze</span> at G8 (2026)</p></div></article>
+      <article class="work sos" id="sos"><h2 class="has-project-category"><span class="project-name">SOS Children’s Villages</span> <span class="project-category">Charity Campaign</span></h2><div aria-label="SOS project images" class="strip sos-strip" tabindex="0"><div class="sos-track"><div class="sos-sequence"><img src="images/sos-01.jpg" alt="SOS Children’s Villages campaign key visual with puppet characters and handwritten title" width="1920" height="1080" loading="lazy" decoding="async"><img src="images/sos-02.jpg" alt="SOS Children’s Villages campaign T-shirt with illustrated dragonfly wings" width="1920" height="1080" loading="lazy" decoding="async"><img src="images/sos-03.jpg" alt="Behind the scenes puppet character photo with sketch reference" width="1920" height="1080" loading="lazy" decoding="async"><img src="images/sos-04.jpg" alt="Illustration of children with translucent dragonfly wings in a canteen" width="1920" height="1080" loading="lazy" decoding="async"><img src="images/sos-05.jpg" alt="Puppet character concept photo with sketch reference" width="1920" height="1080" loading="lazy" decoding="async"></div><div class="sos-sequence" aria-hidden="true"><img src="images/sos-01.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"><img src="images/sos-02.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"><img src="images/sos-03.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"><img src="images/sos-04.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"><img src="images/sos-05.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div></div></div><div class="caption"><p>Contribution: visual direction during pre-production, <br class="mobile-caption-break">key visuals, digital assets<br>Results: approximately RUB 5 million raised, around 31 awards won including <span class="award-level award-berlin">Berlin Commercial</span>, <span class="award-level award-apple">Red Apple</span>, <br class="mobile-caption-break">and <span class="award-level award-adcr">ADCR</span></p></div></article>
+      <article class="work hh" id="hh"><h2 class="has-project-category"><span class="project-name">hh.ru</span> <span class="project-category">Special Project</span></h2><div class="strip hh-strip" tabindex="0" aria-label="Retro Taxi campaign"><div class="hh-track"><div class="hh-sequence"><video data-src="images/hh-01.mp4" autoplay muted loop playsinline preload="none" aria-label="hh.ru campaign video" width="1920" height="1080" poster="images/motion/hh-01-still.webp" data-portfolio-video></video><img src="images/hh-02.webp" alt="Retro Taxi campaign" loading="lazy" decoding="async"><img src="images/hh-03.webp" alt="Retro Taxi on the road" loading="lazy" decoding="async"><img src="images/hh-04.webp" alt="Retro Taxi close-up" loading="lazy" decoding="async"></div><div class="hh-sequence" aria-hidden="true"><video data-src="images/hh-01.mp4" autoplay muted loop playsinline preload="none" aria-hidden="true" width="1920" height="1080" poster="images/motion/hh-01-still.webp" data-portfolio-video></video><img src="images/hh-02.webp" alt="" loading="lazy" decoding="async"><img src="images/hh-03.webp" alt="" loading="lazy" decoding="async"><img src="images/hh-04.webp" alt="" loading="lazy" decoding="async"></div></div></div><div class="caption"><p>Contribution: custom lettering, vehicle graphics, <br class="mobile-caption-break">design and production of all print-ready materials</p></div></article>
+      <article class="work hazzys" id="hazzys"><h2>Hazzys font</h2><div class="media missing coming-soon-media" data-file="hazzys.jpg" tabindex="0"><span class="coming-soon-label">Coming soon</span></div><div class="caption"><p>Contribution: Custom typeface inspired by the lettering <br class="mobile-caption-break">in 19th-century English engravings</p></div></article>
+    </main>
+  </div>
+</div>
+<footer class="bottom-bar"><div class="footer-status">Open for work<br>Updated 01.11.26</div><div class="footer-contacts"><a href="https://t.me/vityasimka" target="_blank" rel="noopener noreferrer">Telegram</a><br><a href="mailto:viktorrsimonovv@gmail.com">Gmail</a></div><div class="footer-analytics"></div></footer>
+<script src="script.js?v=20261221-about-safe-zone-1" defer></script>
+<script>
+(()=>{const toggle=document.querySelector('.mobile-controls-toggle'),profile=document.querySelector('.profile');
+ const range=document.querySelector('#size'),mq=matchMedia('(max-width:800px)');let desktopSize=range.value,mobileSize='46',onMobile=null;const syncRange=()=>{if(onMobile===mq.matches)return;if(onMobile===true)mobileSize=range.value;else if(onMobile===false)desktopSize=range.value;onMobile=mq.matches;range.min=onMobile?'26':'30';range.max=onMobile?'52':'70';range.value=onMobile?mobileSize:desktopSize;};syncRange();window.addEventListener('resize',syncRange);
+ toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));profile.classList.toggle('controls-collapsed',!open);});
+})();
+</script>
+<script src="mobile-menu.js?v=2" defer></script>
+<script src="footer-safe-area.js?v=86" defer></script>
+<script src="analytics-config.js?v=1" defer></script>
+<script src="portfolio-analytics.js?v=github-pages-1" defer></script>
+<script src="portfolio-performance.js?v=1" defer></script>
+</body></html>

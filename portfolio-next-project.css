@@ -1,0 +1,41 @@
+/* Shared next-project navigation. Reuse the catalogue grid, type and UI label. */
+.case-next-project {
+  display:grid;
+  grid-template-columns:calc(var(--grid-main-axis) - var(--grid-left)) minmax(0,1fr);
+  align-items:start;
+  padding:var(--case-visual-text-gap,var(--s48)) var(--grid-right) var(--case-visual-text-gap,var(--s48)) var(--grid-left);
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+}
+.case-next-project :is(h2,h3) {
+  margin:0;
+  font:var(--regular) var(--fs-title)/var(--lh-title) var(--interface-font);
+  letter-spacing:var(--tracking);
+}
+.case-next-project .next-project-card {min-width:0;}
+.case-next-project .next-project-card h3 {margin-bottom:var(--card-spacing);}
+.case-next-project .next-project-media {
+  position:relative;
+  display:block;
+  width:100%;
+  aspect-ratio:16/9;
+  overflow:hidden;
+  background:#000;
+  padding:0;
+  text-decoration:none;
+}
+.case-next-project .next-project-media > :is(video,.motion-frame) {
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+}
+.case-next-project .next-project-media video,
+.case-next-project .next-project-media .motion-frame > :is(img,video) {
+  object-fit:contain;object-position:center;
+}
+@media (max-width:800px) {
+  .case-next-project {
+    grid-template-columns:minmax(0,1fr);
+    gap:var(--s24);
+    padding-inline:var(--grid-mobile-edge);
+  }
+}

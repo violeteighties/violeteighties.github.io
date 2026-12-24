@@ -1,0 +1,64 @@
+/* KV page only. Reuse the approved shared geometry and palette. */
+.menu > .all-works:not(:hover) { background: #E89BC5; }
+.menu > a:nth-child(2):not(:hover) { background: #79CBE4; }
+.menu > a:nth-child(3)[aria-current="page"] { background: var(--paper); }
+.menu > a:nth-child(4):not(:hover) { background: #A1A7EE; }
+
+
+.sos-strip > .missing { width: calc(1407 * var(--u)); height: calc(792 * var(--u)); }
+.hh-strip > img { height: calc(780 * var(--u)); width: calc(1388 * var(--u)); }
+@media (max-width:800px) {
+  .sos-strip > .missing { width: calc((100vw - 24px) * .94); height: calc((100vw - 24px) * .94 * 9 / 16); }
+
+
+  .hh-strip > img { width: calc((100vw - 24px) * .94); height: calc((100vw - 24px) * .94 * 9 / 16); }
+}
+
+/* Slavmo: continuous, seamless horizontal image loop. */
+.slavmo-strip {
+  --slavmo-width: calc(1253.333 * var(--u));
+  --slavmo-height: calc(705 * var(--u));
+  --slavmo-gap: calc(17 * var(--u));
+  overflow: hidden;
+  gap: 0;
+}
+.slavmo-track {
+  display: flex;
+  flex: none;
+  width: max-content;
+  animation: slavmo-loop 32s linear infinite;
+  will-change: transform;
+}
+.slavmo-sequence {
+  display: flex;
+  flex: none;
+  gap: var(--slavmo-gap);
+  padding-right: var(--slavmo-gap);
+}
+.slavmo-sequence img {
+  display: block;
+  flex: none;
+  width: var(--slavmo-width);
+  height: var(--slavmo-height);
+  object-fit: cover;
+}
+@keyframes slavmo-loop {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.slavmo-strip:hover .slavmo-track,
+.slavmo-strip:focus-visible .slavmo-track {
+  animation-play-state: paused;
+}
+@media (max-width: 800px) {
+  .slavmo-strip {
+    --slavmo-width: calc((100vw - 24px) * .83);
+    --slavmo-height: calc((100vw - 24px) * .83 * 9 / 16);
+    --slavmo-gap: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slavmo-strip { overflow-x: auto; }
+  .slavmo-track { animation: none; will-change: auto; }
+  .slavmo-sequence[aria-hidden="true"] { display: none; }
+}

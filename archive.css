@@ -1,0 +1,47 @@
+/* Archive only. Reuses CV navigation without changing other pages. */
+.archive-page{color:var(--ink)}
+.archive-main{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);align-items:start;gap:0;padding:calc(17 * var(--u)) 0 calc(118 * var(--u));}
+/* Use the CV's actual typography and About me markup, not a second font scale. */
+.archive-intro{padding:calc(31 * var(--u)) calc(14 * var(--u)) 0;min-width:0;min-height:0;color:#000;}
+.archive-intro h1{color:var(--green);max-width:calc(334.336 * var(--u));}
+.archive-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(14 * var(--u));margin:0 calc(13 * var(--u)) 0 calc(22 * var(--u));min-width:0;align-items:start;}
+.archive-tile{margin:0;min-width:0;aspect-ratio:1;overflow:hidden;}
+.archive-tile img,.archive-tile video{display:block;width:100%;height:100%;object-fit:contain;}
+.archive-wide{grid-column:span 2;aspect-ratio:2220 / 1080;}
+@media(min-width:801px){
+  .archive-wide{position:relative;aspect-ratio:auto;align-self:stretch;}
+  .archive-wide img,.archive-wide video{position:absolute;inset:0;}
+}
+.archive-placeholder{background:transparent;}
+@media(max-width:800px){
+  .archive-main{grid-template-columns:1fr;padding:24px 16px 70px;gap:24px;}
+  .archive-intro{padding:8px 0 0;}
+  .archive-intro h1{max-width:none;}
+  .archive-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;}
+}
+@media(max-width:520px){.archive-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}}
+
+/* Keep Archive navigation and description visible during gallery scrolling. */
+.archive-page .cv-header{position:sticky;top:0;z-index:10;background:#f7f7f7;}
+@media(min-width:801px){
+  .archive-page .archive-intro{position:sticky;top:calc(96 * var(--u));align-self:start;}
+}
+
+/* Keep the gallery canvas independent of the Safari footer tint. */
+@media(max-width:800px){
+  .archive-page .archive-main{background-color:#f7f7f7;}
+}
+
+/* Desktop introduction uses the catalogue type roles. Gallery captions
+   remain on the shared micro-interface styles. */
+@media (min-width:801px) {
+  .archive-page .archive-main .archive-intro h1 {
+    font:var(--regular) var(--fs-title)/var(--lh-title) var(--interface-font);
+    letter-spacing:var(--tracking);
+    margin:0 0 var(--card-spacing);
+  }
+  .archive-page .archive-main .archive-intro .cv-bio {
+    font:var(--regular) var(--fs-small)/var(--lh-small) var(--interface-font);
+    letter-spacing:var(--tracking);
+  }
+}

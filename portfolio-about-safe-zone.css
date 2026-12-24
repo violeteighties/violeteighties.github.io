@@ -1,0 +1,16 @@
+/* The green profile keeps its existing typography and dimensions.
+   Clip and scroll the live text before the control safe area. */
+.mobile-shell .profile #aboutText.about-safe-zone-ready {
+  box-sizing: border-box;
+  max-height: var(--about-viewport-height);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.mobile-shell .profile #aboutText.about-safe-zone-ready::-webkit-scrollbar {
+  display: none;
+}
+.mobile-shell .profile #aboutText.about-user-size {
+  overflow-wrap: anywhere;
+}

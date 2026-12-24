@@ -1,0 +1,9 @@
+/* Branding page only — shared Main layout stays intact. */
+.menu > a[aria-current="page"] { background: var(--paper); }
+.dream-pole .media { background: #000; }
+
+/* Keep the same menu palette as Main; the active section stays paper-colored. */
+.menu > .all-works:not(:hover) { background: #E89BC5; }
+.menu > a:nth-child(2):not(:hover) { background: #79CBE4; }
+.menu > a:nth-child(3):not(:hover) { background: #FFBE45; }
+.menu > a:nth-child(4):not(:hover) { background: #A1A7EE; }

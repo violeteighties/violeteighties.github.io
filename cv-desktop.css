@@ -1,0 +1,46 @@
+/* CV composition only. The wrapper is transparent to the existing mobile grid. */
+.cv-resume-page .cv-studies {display:contents;}
+@media (min-width:801px) {
+  .cv-resume-page .cv-grid {
+    --cv-heading-size:var(--fs-title);
+    --cv-heading-line:var(--lh-title);
+    --cv-body-size:var(--fs-small);
+    --cv-body-line:var(--lh-small);
+    --cv-gap-heading:var(--card-spacing);
+    --cv-gap-entry:calc(6 * var(--grid-unit));
+    --cv-gap-description:calc(2 * var(--grid-unit));
+    --cv-gap-contacts:calc(12 * var(--grid-unit));
+    --cv-gap-studies:var(--cv-gap-contacts);
+    grid-template-columns:calc(334.336 * var(--u)) calc(var(--grid-main-axis) - var(--grid-left) - 334.336 * var(--u)) calc(544 * var(--u)) calc(47.664 * var(--u)) calc(396.672 * var(--u)) minmax(0,1fr);
+    grid-template-rows:auto;
+    align-content:start;
+    align-items:start;
+    font:var(--regular) var(--cv-body-size)/var(--cv-body-line) var(--interface-font);
+    letter-spacing:var(--tracking);
+  }
+  .cv-resume-page .cv-grid > .cv-about {grid-column:1;grid-row:1;min-height:0;}
+  .cv-resume-page .cv-grid > .cv-experience {grid-column:3;grid-row:1;}
+  .cv-resume-page .cv-grid > .cv-studies {display:flex;flex-direction:column;gap:var(--cv-gap-studies);grid-column:5;grid-row:1;min-width:0;}
+  .cv-resume-page .cv-grid :is(h1,h2) {
+    font:var(--regular) var(--cv-heading-size)/var(--cv-heading-line) var(--interface-font);
+    letter-spacing:var(--tracking);
+    margin:0 0 var(--cv-gap-heading);
+  }
+  .cv-resume-page .cv-grid :is(h3,p,ul,li,a),
+  .cv-resume-page .cv-grid :is(.cv-description,.cv-bio),
+  .cv-resume-page .cv-grid .cv-job > p:not(.cv-description),
+  .cv-resume-page .cv-grid .cv-education article > p,
+  .cv-resume-page .cv-grid .cv-software ul,
+  .cv-resume-page .cv-grid .cv-contacts a {
+    font:var(--regular) var(--cv-body-size)/var(--cv-body-line) var(--interface-font);
+    letter-spacing:var(--tracking);
+  }
+  .cv-resume-page .cv-grid .cv-contacts {position:static;margin:var(--cv-gap-contacts) 0 0;}
+  .cv-resume-page .cv-grid .cv-contacts h2 {margin-bottom:var(--cv-gap-heading);}
+  .cv-resume-page .cv-grid .cv-job,
+  .cv-resume-page .cv-grid .cv-education article {max-width:100%;margin:0 0 var(--cv-gap-entry);}
+  .cv-resume-page .cv-grid .cv-job:last-child,
+  .cv-resume-page .cv-grid .cv-education article:last-child {margin-bottom:0;}
+  .cv-resume-page .cv-grid .cv-job .cv-description {margin-top:var(--cv-gap-description);}
+  .cv-resume-page .cv-grid :is(.cv-education,.cv-software) {padding:0;}
+}

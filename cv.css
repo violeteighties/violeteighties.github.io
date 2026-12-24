@@ -1,0 +1,54 @@
+/* CV only. Main retains its approved styles. */
+.cv-page{background:#f7f7f7;color:#000;min-height:100vh;min-height:100svh}
+.cv-header{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr) auto;align-items:start;height:calc(79 * var(--u));color:var(--ink);font-size:calc(14.4 * var(--u) + 1.5pt);line-height:1.2}
+.cv-header .cv-back{height:calc(60 * var(--u));display:flex;align-items:flex-start;padding:calc(14 * var(--u)) calc(14 * var(--u)) 0;background:#ff8888;font-size:calc(28.038 * var(--u));line-height:1.12;width:100%;text-decoration:none}
+.cv-specialty{height:calc(60 * var(--u));display:flex;align-items:center;padding:0 0 0 calc(22 * var(--u));white-space:nowrap}
+.cv-links{height:calc(60 * var(--u));display:grid;align-items:center;padding:0 calc(28 * var(--u)) 0 0;white-space:nowrap}
+.cv-header a,.cv-contacts a,.cv-grid h3 a{color:inherit;text-decoration:none;transition:opacity 180ms ease}
+.cv-header a:hover,.cv-contacts a:hover,.cv-grid h3 a:hover{opacity:.75;text-decoration:underline;text-underline-offset:.15em}
+.cv-grid{display:grid;grid-template-columns:calc(334.336 * var(--u)) calc(490 * var(--u)) calc(396.672 * var(--u)) minmax(0,1fr);column-gap:calc(47.664 * var(--u));padding:calc(48 * var(--u)) calc(14 * var(--u)) calc(110 * var(--u));font-size:calc(26.86 * var(--u));line-height:1.11746;align-items:start}
+.cv-grid section{min-width:0}
+.cv-grid h1,.cv-grid h2,.cv-grid h3,.cv-grid p,.cv-grid ul{margin:0;font-size:inherit;line-height:inherit}
+.cv-grid h1,.cv-grid h2{font-weight:500;margin-bottom:calc(14 * var(--u))}
+.cv-grid h3{font-weight:500}
+.cv-bio{width:calc(334.336 * var(--u));max-width:100%}
+.cv-about{position:relative;min-height:calc(790 * var(--u))}
+.cv-contacts{position:absolute;top:calc(683 * var(--u));left:0}
+.cv-contacts h2{color:#e04135;font-weight:400;margin-bottom:calc(3 * var(--u))}
+.cv-contacts a{display:block;width:fit-content;line-height:calc(34 * var(--u));text-decoration:underline;text-underline-offset:.1em}
+.cv-job{max-width:calc(490 * var(--u));margin-bottom:calc(26 * var(--u))}
+.cv-job .cv-description{margin-top:calc(11 * var(--u))}
+.cv-zebra h3{color:#01ab3f}.cv-mproduction h3{color:#5140d3}.cv-freelance h3{color:#e04135;font-weight:400}
+.cv-mproduction{max-width:calc(438 * var(--u))}.cv-freelance{max-width:calc(456 * var(--u));margin-bottom:0}
+.cv-education,.cv-software{padding-top:calc(4.79 * var(--u))}
+.cv-education article{margin-bottom:calc(22 * var(--u))}
+.cv-education article:nth-of-type(1) h3{color:#004170}.cv-education article:nth-of-type(2) h3{color:#daad5a}.cv-education article:nth-of-type(3) h3{color:#82725d}
+.cv-software ul{padding:0;list-style:none;line-height:calc(39 * var(--u))}
+@media(max-width:800px){.cv-header{grid-template-columns:auto minmax(0,1fr) auto;height:auto;min-height:62px;font-size:14px;align-items:stretch}.cv-header .cv-back{height:48px;align-self:start;padding:0 12px;font-size:25px;align-items:center}.cv-specialty{height:auto;white-space:normal;padding:12px;align-self:center}.cv-links{height:auto;padding:12px;align-self:center}.cv-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px;padding:32px 16px 70px;font-size:18px;line-height:1.22}.cv-about{min-height:0}.cv-bio,.cv-job,.cv-mproduction,.cv-freelance{width:auto;max-width:none}.cv-contacts{position:static;margin-top:28px}.cv-desktop-break{display:none}.cv-grid h1,.cv-grid h2{margin-bottom:10px}.cv-job{margin-bottom:24px}.cv-job .cv-description{margin-top:8px}.cv-education,.cv-software{padding-top:0}.cv-education article{margin-bottom:18px}.cv-software ul{line-height:1.45}.cv-contacts a{line-height:1.45}}
+@media(max-width:520px){.cv-grid{grid-template-columns:1fr;gap:32px}.cv-header{font-size:12px}.cv-specialty{padding:10px 8px}.cv-links{padding:10px 8px}}
+@media(prefers-reduced-motion:reduce){.cv-header a,.cv-contacts a,.cv-grid h3 a{transition:none}}
+
+/* CV and Archive: match the main mobile navigation, with a coral Back button. */
+@media(max-width:800px){
+  html.cv-mobile-root{background:#f6f6f6;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 53 * clamp(.85px,calc(100vw / 411),1.25px));}
+  .cv-mobile-page{--m:clamp(.85px,calc(100vw / 411),1.25px);--mobile-gutter:calc(14 * var(--m));}
+  .cv-page.cv-mobile-page .cv-header{position:sticky;top:0;z-index:100;display:flex;align-items:flex-start;justify-content:space-between;box-sizing:border-box;height:calc(env(safe-area-inset-top,0px) + 53 * var(--m));min-height:0;padding:env(safe-area-inset-top,0px) max(var(--mobile-gutter),env(safe-area-inset-right,0px)) 0 0;background:#f6f6f6 linear-gradient(#ff8888,#ff8888) left top / 33.333333% calc(env(safe-area-inset-top,0px) + 53 * var(--m)) no-repeat;color:#000;font-weight:400;}
+  .cv-mobile-page .cv-header .cv-specialty{display:none;}
+  .cv-mobile-page .cv-header .cv-back{display:flex;align-items:center;position:relative;flex:0 0 auto;width:calc((100vw) / 3);height:calc(53 * var(--m));margin-top:0;padding:0 0 0 max(var(--mobile-gutter),env(safe-area-inset-left,0px));font-size:calc(18 * var(--m));line-height:1.15;font-weight:400;background:#ff8888;color:#000;white-space:nowrap;}
+  .cv-mobile-page .cv-header .cv-links{display:block;align-self:flex-start;height:auto;margin-top:calc(19 * var(--m));padding:0;font-size:calc(14 * var(--m));line-height:1.15;font-weight:400;white-space:nowrap;}
+  .cv-mobile-page .cv-header a:hover{opacity:1;text-decoration:none;}
+}
+
+
+/* CV resume only: footer follows content and reaches the viewport edge.
+   Do not tint Safari's page canvas orange at the bottom of this page. */
+html.cv-resume-root{background-color:#f7f7f7;}
+body.cv-resume-page{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;min-height:100dvh;background-color:#f7f7f7;}
+.cv-resume-page > .cv-header{flex:0 0 auto;}
+.cv-resume-page > .cv-grid{flex:1 0 auto;}
+.cv-resume-page > footer.bottom-bar{flex:0 0 auto;margin-top:auto;}
+@media(max-width:800px){
+  html:root.cv-resume-root,html:root.cv-resume-root body.cv-resume-page{background-color:#f6f6f6;}
+  html.cv-resume-root .footer-browser-tint{display:none!important;}
+  .cv-resume-page > footer.bottom-bar{--footer-bottom-space:max(18px,env(safe-area-inset-bottom,0px));}
+}

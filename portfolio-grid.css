@@ -1,0 +1,272 @@
+/* Shared portfolio interface grid. Visual compositions and media geometry
+   are intentionally excluded: cover widths, crop ratios, galleries, games,
+   animation timing and project-specific artwork remain in their own CSS. */
+:root {
+  --grid-unit: 4px;
+  /* Existing structural axes, not variable spacing: keep media widths exact. */
+  --grid-left: calc(12 * var(--u));
+  --grid-main-inset: calc(22 * var(--u));
+  --grid-right: calc(16 * var(--u));
+  --grid-main-axis: calc(374 * var(--u) + var(--grid-main-inset));
+  --grid-mobile-edge: calc(14 * clamp(.85px, calc(100vw / 411), 1.25px));
+  --s4: 4px; --s8: 8px; --s12: 12px; --s16: 16px;
+  --s24: 24px; --s32: 32px; --s36: 36px; --s40: 40px;
+  --s48: 48px; --s64: 64px; --s112: 112px; --s120: 120px;
+  --s164: 164px; --s188: 188px;
+}
+@media (min-width:801px) {
+  :root {
+    --s4:calc(4 * var(--u)); --s8:calc(8 * var(--u));
+    --s12:calc(12 * var(--u)); --s16:calc(16 * var(--u));
+    --s24:calc(24 * var(--u)); --s32:calc(32 * var(--u));
+    --s36:calc(36 * var(--u)); --s40:calc(40 * var(--u));
+    --s48:calc(48 * var(--u)); --s64:calc(64 * var(--u));
+    --s112:calc(112 * var(--u)); --s120:calc(120 * var(--u));
+    --s164:calc(164 * var(--u)); --s188:calc(188 * var(--u));
+  }
+  /* Snap proportional spacing to a physical CSS 4px grid where supported.
+     Older browsers retain the proportional 4-unit reference grid above. */
+  @supports (padding:round(nearest,10px,4px)) {
+    :root {
+      --s4:max(4px,round(nearest,calc(4 * var(--u)),var(--grid-unit)));
+      --s8:max(4px,round(nearest,calc(8 * var(--u)),var(--grid-unit)));
+      --s12:round(nearest,calc(12 * var(--u)),var(--grid-unit));
+      --s16:round(nearest,calc(16 * var(--u)),var(--grid-unit));
+      --s24:round(nearest,calc(24 * var(--u)),var(--grid-unit));
+      --s32:round(nearest,calc(32 * var(--u)),var(--grid-unit));
+      --s36:round(nearest,calc(36 * var(--u)),var(--grid-unit));
+      --s40:round(nearest,calc(40 * var(--u)),var(--grid-unit));
+      --s48:round(nearest,calc(48 * var(--u)),var(--grid-unit));
+      --s64:round(nearest,calc(64 * var(--u)),var(--grid-unit));
+      --s112:round(nearest,calc(112 * var(--u)),var(--grid-unit));
+      --s120:round(nearest,calc(120 * var(--u)),var(--grid-unit));
+      --s164:round(nearest,calc(164 * var(--u)),var(--grid-unit));
+      --s188:round(nearest,calc(188 * var(--u)),var(--grid-unit));
+    }
+  }
+  /* Catalogue: retain the existing column widths and cover box dimensions. */
+  .mobile-shell .profile {padding-inline:var(--grid-left);}
+  .mobile-shell .profile :is(.name,.about-label,.about-text,.type-controls) {left:var(--grid-left);}
+  .mobile-shell .profile :is(.about-text,.type-controls) {right:var(--grid-left);}
+  .mobile-shell .profile .name {top:calc((var(--nav-height) - var(--lh-name)) / 2);}
+  .mobile-shell .profile .about-label {top:calc(var(--nav-height) + var(--s64));}
+  .mobile-shell .profile .about-text {top:calc(var(--nav-height) + var(--s64) + var(--lh-title) + var(--s24));}
+  .mobile-shell .profile .type-controls {bottom:var(--s40);gap:var(--s8);}
+  .mobile-shell .menu > a {padding-inline:var(--grid-left);}
+  .mobile-shell .topbar {padding-inline:var(--grid-main-inset) var(--grid-right);gap:var(--s12);}
+  .mobile-shell .works {padding-block:var(--s64);padding-inline:var(--grid-main-inset) var(--grid-right);--project-gap:120px;}
+  .mobile-shell .work h2 {margin-bottom:var(--card-spacing);}
+  .mobile-shell .work .caption {margin-top:var(--card-spacing);gap:var(--s16);}
+  /* Header / footer use the very same catalogue axes. */
+  .cv-page .cv-header .cv-back {padding-left:var(--grid-left);padding-block:0;padding-right:var(--grid-left);align-items:center;}
+  .cv-page .cv-header .cv-specialty {padding-left:var(--grid-main-inset);}
+  .cv-page .cv-header .cv-links {padding-right:var(--grid-right);}
+  .cv-resume-page .cv-header,.archive-page .cv-header {height:calc(60 * var(--u));}
+  body footer.bottom-bar {grid-template-columns:calc(var(--grid-main-axis) - var(--grid-left)) minmax(0,1fr) auto;padding:var(--s24) var(--grid-right) var(--s24) var(--grid-left);}
+  /* Keep the CV's four original column widths and align the first two axes. */
+  .cv-resume-page .cv-grid {padding:var(--s64) calc(14 * var(--u)) var(--s64) var(--grid-left);column-gap:0;grid-template-columns:calc(334.336 * var(--u)) calc(var(--grid-main-axis) - var(--grid-left) - 334.336 * var(--u)) calc(490 * var(--u)) calc(47.664 * var(--u)) calc(396.672 * var(--u)) calc(47.664 * var(--u)) minmax(0,1fr);}
+  .cv-resume-page .cv-grid > .cv-about {grid-column:1;}
+  .cv-resume-page .cv-grid > .cv-experience {grid-column:3;}
+  .cv-resume-page .cv-grid > .cv-education {grid-column:5;}
+  .cv-resume-page .cv-grid > .cv-software {grid-column:7;}
+  .cv-resume-page :is(.cv-education,.cv-software) {padding-top:0;}
+  .cv-resume-page .cv-contacts {top:calc(684 * var(--u));}
+  /* Archive: original gallery columns, tile dimensions, and gaps are locked. */
+  .archive-page .archive-main {padding-block:var(--s64) var(--s112);}
+  .archive-page .archive-intro {padding:0 var(--grid-left);top:calc(60 * var(--u) + var(--s64));}
+  .archive-page .archive-gallery {margin-left:var(--grid-main-inset);}
+  /* Cases: unify text-only blocks, not their authored visual panels. */
+  .inni-project-page .inni-overview {padding:var(--s64) 0 var(--s64) var(--grid-left);grid-template-columns:calc(var(--grid-main-axis) - var(--grid-left)) repeat(4,minmax(0,1fr));min-height:0;}
+  .inni-project-page .inni-case-copy {grid-template-columns:calc(var(--grid-main-axis) - var(--grid-left)) minmax(0,39%) 1fr;padding:var(--s64) var(--grid-right) var(--s64) var(--grid-left);min-height:0;}
+  .zebra-project-page .zebra-desktop-case .zebra-copy {display:grid;grid-template-columns:calc(var(--grid-main-axis) - var(--grid-left)) calc(944 * var(--u)) calc(384 * var(--u)) minmax(0,1fr);align-items:start;row-gap:var(--s32);height:auto;padding:var(--s64) var(--grid-right) var(--s64) var(--grid-left);}
+  .zebra-project-page .zebra-copy > :is(.zebra-section-name,.zebra-goal,.zebra-role,.zebra-time,.zebra-moodboard) {position:static;min-width:0;}
+  .zebra-project-page .zebra-copy .zebra-moodboard {grid-column:1/-1;}
+  .zebra-project-page .zebra-copy .zebra-goal p {white-space:pre-line;overflow-wrap:break-word;}
+  .inni-project-page .inni-case-pearl-title {left:var(--grid-left);top:var(--s32);}
+}
+@media(min-width:801px) and (max-height:600px) {
+  .mobile-shell .profile .about-label {top:min(var(--s120),12vh);}
+  .mobile-shell .profile .about-text {top:calc(min(var(--s120),12vh) + var(--lh-title) + var(--s16));}
+  .mobile-shell .profile .type-controls {bottom:min(var(--s40),4vh);}
+}
+/* Equal semantic spacing in CV, Archive and case text. Font metrics unchanged. */
+.cv-resume-page .cv-grid :is(h1,h2),.archive-page .archive-intro h1 {margin-bottom:var(--card-spacing);}
+.cv-resume-page .cv-contacts h2 {margin-bottom:var(--s4);}
+.cv-resume-page .cv-job,.cv-resume-page .cv-education article {margin-bottom:var(--s24);}
+.cv-resume-page .cv-freelance {margin-bottom:0;}
+.cv-resume-page .cv-job .cv-description {margin-top:var(--s8);}
+.inni-project-page .inni-overview-item h2 {margin-bottom:var(--s8);}
+.inni-project-page .inni-overview-team,.zebra-project-page .zebra-desktop-case .zebra-copy .zebra-team {margin-top:var(--s40);}
+.inni-project-page .inni-case-copy p,.zebra-project-page .zebra-desktop-case .zebra-copy p {margin-top:var(--s8);}
+@media(max-width:800px) {
+  /* Preserve the original responsive media gutter, and use it everywhere.
+     All other interface/text spacing is an integer multiple of 4 CSS px. */
+  .mobile-shell,.cv-mobile-page {--mobile-gutter:var(--grid-mobile-edge);}
+  .mobile-shell .mobile-sticky-header {align-items:center;padding-top:env(safe-area-inset-top,0px);height:calc(env(safe-area-inset-top,0px) + 53 * var(--m));}
+  .mobile-shell .mobile-sticky-header .mobile-links {margin-top:0;}
+  .mobile-shell .profile :is(.name,.about-label,.about-text,.type-controls) {left:var(--mobile-gutter);}
+  .mobile-shell .profile .about-text {right:var(--mobile-gutter);top:var(--s24);}
+  .mobile-shell .profile .type-controls {bottom:var(--s16);column-gap:var(--s8);row-gap:var(--s4);}
+  .mobile-shell .sidebar > :is(.mobile-menu-toggle,.mobile-section-nav) {--menu-gutter:var(--mobile-gutter);}
+  .mobile-shell .sidebar > .mobile-menu-toggle {gap:var(--s8);}
+  .mobile-shell .works {padding-block:var(--s16);--project-gap:var(--s48);}
+  .mobile-shell .works .work h2 {margin-bottom:var(--card-spacing);}
+  .mobile-shell .works .work .caption {margin-top:var(--card-spacing);gap:var(--s4);}
+  .cv-page.cv-mobile-page .cv-header {align-items:center;}
+  .cv-mobile-page .cv-header .cv-links {align-self:center;margin-top:0;}
+  body footer.bottom-bar {--footer-gutter:var(--grid-mobile-edge);column-gap:var(--s8);padding-top:var(--s16);}
+  .cv-resume-page .cv-grid {padding:var(--s32) var(--mobile-gutter) var(--s64);gap:var(--s32) var(--s24);}
+  .cv-resume-page .cv-contacts {margin-top:var(--s32);}
+  .archive-page .archive-main {padding:var(--s32) var(--mobile-gutter) var(--s64);gap:var(--s24);}
+  .archive-page .archive-intro {padding:0;}
+  .archive-page .archive-gallery {width:calc(100vw - 32px);}
+  .inni-project-page :is(.inni-overview,.inni-case-copy),.zebra-project-page .zebra-desktop-case .zebra-copy {padding:var(--s36) var(--mobile-gutter) var(--s48);gap:var(--s24);}
+  /* Color's compact mobile layout from the previous fix. */
+  .inni-project-page .inni-color-screen .inni-case-copy {padding-bottom:var(--s24);}
+  .inni-project-page .inni-overview-team,.zebra-project-page .zebra-desktop-case .zebra-copy .zebra-team {margin-top:var(--s24)!important;}
+  .inni-project-page .inni-case-pearl-title {left:var(--mobile-gutter);top:var(--s24);}
+}
+
+/* Shared typography. 1440px is the reference width; use a readable floor
+   on smaller desktop screens. This stylesheet is loaded last on every
+   portfolio page. Earlier page styles retain media geometry and artwork. */
+:root {
+  --interface-font: Inter, Arial, sans-serif;
+  --regular:400; --medium:500;
+  --card-spacing:12px;
+  --nav-height:calc(60 * var(--u));
+  --type-scale:calc(100vw / 1440);
+  --fs-focus:clamp(28px,calc(36 * var(--type-scale)),48px);
+  --fs-name:clamp(20px,calc(24 * var(--type-scale)),32px);
+  --lh-name:clamp(24px,calc(28 * var(--type-scale)),38px);
+  --fs-heading:clamp(20px,calc(22 * var(--type-scale)),30px);
+  --lh-heading:clamp(24px,calc(26 * var(--type-scale)),36px);
+  --fs-title:clamp(16px,calc(18 * var(--type-scale)),24px);
+  --lh-title:clamp(20px,calc(22 * var(--type-scale)),30px);
+  --fs-body:var(--fs-title);
+  --lh-body:clamp(21px,calc(23 * var(--type-scale)),31px);
+  --lh-software:clamp(24px,calc(26 * var(--type-scale)),35px);
+  --fs-meta:clamp(14px,calc(16 * var(--type-scale)),22px);
+  --lh-meta:clamp(18px,calc(20 * var(--type-scale)),27px);
+  --fs-small:clamp(12px,calc(14 * var(--type-scale)),19px);
+  --lh-small:clamp(16px,calc(18 * var(--type-scale)),24px);
+  --fs-control:clamp(12px,calc(12 * var(--type-scale)),16px);
+  --lh-control:clamp(16px,calc(16 * var(--type-scale)),22px);
+  --tracking: -0.02em;
+}
+@media (max-width:800px) {
+  :root {
+    --fs-focus:clamp(28px,8.75vw,40px);
+    --fs-name:20px; --lh-name:24px;
+    --fs-heading:20px; --lh-heading:24px;
+    --fs-title:18px; --lh-title:22px;
+    --fs-body:16px; --lh-body:22px; --lh-software:24px;
+    --fs-meta:14px; --lh-meta:20px;
+    --fs-small:14px; --lh-small:18px;
+    --fs-control:12px; --lh-control:16px;
+    --card-spacing:12px;
+  }
+  html.mobile-shell-root {scroll-padding-top:calc(env(safe-area-inset-top,0px) + 53 * clamp(.85px,calc(100vw / 411),1.25px));}
+}
+/* Scope interface rules to avoid touching custom type specimens and the game. */
+.mobile-shell .profile .name,
+.mobile-shell .mobile-sticky-header .mobile-name,
+.cv-page .cv-header .cv-back {
+  font:var(--regular) var(--fs-name)/var(--lh-name) var(--interface-font);
+  letter-spacing:var(--tracking);
+}
+.mobile-shell .profile .about-label,
+.mobile-shell .menu > a,
+.mobile-shell .sidebar > .mobile-menu-toggle,
+.mobile-shell .sidebar > .mobile-section-nav > a,
+.mobile-shell .works .work h2 {
+  font:var(--regular) var(--fs-title)/var(--lh-title) var(--interface-font);
+  letter-spacing:var(--tracking);
+}
+.mobile-shell .profile .about-text {
+  font-family:var(--interface-font);font-size:var(--fs-focus);
+  line-height:1.04;letter-spacing:-.03em;
+  padding-right:4px;overflow-wrap:normal;
+}
+.mobile-shell .profile .type-controls,
+.mobile-shell .profile .type-controls select {
+  font:var(--regular) var(--fs-control)/var(--lh-control) var(--interface-font);
+  letter-spacing:var(--tracking);
+}
+.mobile-shell .topbar,
+.mobile-shell .mobile-sticky-header .mobile-links,
+.cv-page .cv-header,
+.cv-page .cv-header .cv-links,
+.mobile-shell .works .work .caption,
+.mobile-shell .works .work .caption p,
+body footer.bottom-bar,
+body footer.bottom-bar #pa-settings {
+  font:var(--regular) var(--fs-small)/var(--lh-small) var(--interface-font);
+  letter-spacing:var(--tracking);
+}
+.mobile-shell .works .work .caption {display:block;min-width:0;}
+.mobile-shell .works .work .caption p {width:100%;max-width:67.64%;margin:0;overflow-wrap:break-word;}
+.mobile-shell .works .work .caption p br {display:inline;}
+/* CV, Archive and the textual layer of both cases share heading/body roles. */
+.cv-resume-page .cv-grid :is(h1,h2),
+.archive-page .archive-intro h1,
+.inni-project-page :is(.inni-overview h1,.inni-overview-item h2,.inni-case-copy h2,.inni-case-copy h3),
+.zebra-project-page .zebra-desktop-case .zebra-copy :is(h1,h2) {
+  font:var(--medium) var(--fs-heading)/var(--lh-heading) var(--interface-font);
+  letter-spacing:var(--tracking);
+}
+.cv-resume-page .cv-grid h3 {
+  font:var(--regular) var(--fs-heading)/var(--lh-heading) var(--interface-font);
+  letter-spacing:var(--tracking);
+}
+.cv-resume-page .cv-grid,
+.cv-resume-page .cv-grid .cv-description,
+.cv-resume-page .cv-grid .cv-bio,
+.cv-resume-page .cv-contacts a,
+.archive-page .archive-intro .cv-bio,
+.inni-project-page :is(.inni-overview-item,.inni-case-copy p),
+.zebra-project-page .zebra-desktop-case .zebra-copy p {
+  font:var(--regular) var(--fs-body)/var(--lh-body) var(--interface-font);
+  letter-spacing:var(--tracking);
+  overflow-wrap:break-word;
+}
+.cv-resume-page .cv-job > p:not(.cv-description),
+.cv-resume-page .cv-education article > p {
+  font:var(--regular) var(--fs-meta)/var(--lh-meta) var(--interface-font);
+  letter-spacing:var(--tracking);
+}
+.cv-resume-page .cv-software ul {font:var(--regular) var(--fs-body)/var(--lh-software) var(--interface-font);letter-spacing:var(--tracking);}
+.cv-resume-page .cv-grid .cv-job {max-width:100%;}
+.cv-resume-page .cv-grid .cv-description {margin-top:var(--s8);white-space:normal;}
+.cv-resume-page .cv-education article:last-child {margin-bottom:0;}
+.archive-page .archive-intro h1 {margin:0 0 var(--card-spacing);}
+.archive-page .archive-intro .cv-bio {margin:0;}
+.inni-project-page .inni-case-pearl-title {font:var(--regular) var(--fs-title)/var(--lh-title) var(--interface-font);letter-spacing:var(--tracking);}
+.zebra-project-page .zebra-desktop-case .zebra-copy .zebra-goal p {white-space:normal;}
+@media(min-width:801px) {
+  .mobile-shell .topbar,.cv-page .cv-header {height:var(--nav-height);}
+  .mobile-shell .profile .type-controls {grid-template-columns:max-content minmax(56px,max-content) max-content minmax(0,1fr);}
+  .mobile-shell .profile .type-controls select {padding-right:12px;}
+  .cv-resume-page .cv-about {min-height:0;}
+  .archive-page .cv-header .cv-links {padding-right:calc(13 * var(--u));}
+}
+@media(max-width:800px) {
+  .mobile-shell .works .work .caption p {max-width:100%;}
+  .mobile-shell .profile .type-controls {width:calc(204 * var(--m));}
+  .mobile-shell .profile .about-text {padding-right:0;}
+  .mobile-shell .works .work h2 {overflow-wrap:break-word;}
+  .cv-resume-page .cv-contacts {margin-top:var(--s32);}
+  .cv-resume-page .cv-grid .cv-job {margin-bottom:var(--s24);}
+  .cv-resume-page .cv-grid .cv-freelance {margin-bottom:0;}
+  .archive-page .archive-intro .cv-bio {width:auto;max-width:100%;}
+  body:is(.mobile-shell,.cv-page) footer.bottom-bar {
+    --fs-small:12px;--lh-small:16px;
+    font:var(--regular) var(--fs-small)/var(--lh-small) var(--interface-font);
+  }
+  .cv-page.cv-mobile-page .cv-header .cv-back {
+    font:var(--regular) var(--fs-name)/var(--lh-name) var(--interface-font);
+  }
+  .cv-page.cv-mobile-page .cv-header .cv-links {
+    font:var(--regular) var(--fs-small)/var(--lh-small) var(--interface-font);
+  }
+}

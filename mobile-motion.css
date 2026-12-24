@@ -1,0 +1,41 @@
+@media (max-width:800px) {
+  video:is([autoplay],.mobile-managed-video)::-webkit-media-controls { display:none !important; }
+  video:is([autoplay],.mobile-managed-video)::-webkit-media-controls-start-playback-button { display:none !important; -webkit-appearance:none; }
+  video:is([autoplay],.mobile-managed-video)::-webkit-media-controls-overlay-play-button { display:none !important; }
+  video:is([autoplay],.mobile-managed-video) { pointer-events:none; }
+  .motion-fallback { pointer-events:none; }
+  .inni-hero .motion-fallback,.inni-gradient .motion-fallback { display:block;width:100%;height:100%;object-fit:cover; }
+  .mobile-shell .works .inni .media .motion-fallback { object-fit:contain; }
+}
+
+/* Mobile carousel: native finger scrolling and a JS-driven continuous loop. */
+@media (max-width:800px) {
+  .mobile-shell .works .strip.mobile-auto-strip {
+    overflow-x:auto;
+    overflow-y:hidden;
+    scroll-snap-type:none;
+    scroll-behavior:auto;
+    touch-action:pan-x pan-y;
+    overscroll-behavior-x:contain;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  .mobile-shell .works .strip.mobile-auto-strip > .mobile-auto-track {
+    animation:none;
+    transform:none;
+    will-change:auto;
+  }
+  .mobile-shell .works .strip.mobile-auto-strip .mobile-auto-copy {
+    display:flex;
+  }
+}
+
+/* The poster is always present; the video is revealed only after a decoded frame. */
+@media (max-width:800px) {
+  .motion-frame{position:relative;display:block;width:100%;height:100%;flex:none;overflow:hidden;pointer-events:none;}
+  .motion-frame > .motion-poster,.motion-frame > video.mobile-managed-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;}
+  .motion-frame > video.mobile-managed-video{opacity:0;}
+  .motion-frame.motion-playing > video.mobile-managed-video{opacity:1;}
+  .mobile-shell .works .strip .motion-frame{width:var(--listing-width);height:var(--listing-height);}
+  .mobile-shell .works .inni .media .motion-frame > :is(img,video),.archive-tile .motion-frame > :is(img,video){object-fit:contain;}
+}

@@ -1,0 +1,18 @@
+/* Initial screen. Scoped so the approved pages retain their existing styles. */
+.portfolio-intro{display:none}
+html.intro-pending{overflow:hidden}
+html.intro-pending .portfolio-intro{display:grid;position:fixed;inset:0;z-index:10000;place-items:center;background:#01ab3f;opacity:1;transition:opacity 360ms ease;overflow:hidden}
+.intro-composition{width:min(31.3vw,55.4vh);width:min(31.3vw,55.4svh);display:flex;flex-direction:column;align-items:center;gap:14.5%;position:relative}
+.intro-emblem{display:block;width:100%;height:auto;object-fit:contain;flex:none}
+.intro-track{width:97.8%;height:clamp(4px,.59vw,12px);margin-top:14.5%;border-radius:999px;background:rgba(0,0,0,.12);overflow:hidden}
+.intro-progress{width:100%;height:100%;background:#000;border-radius:inherit;transform:scaleX(0);transform-origin:left center;animation:intro-fill 1.65s cubic-bezier(.25,.55,.35,1) forwards}
+@keyframes intro-fill{to{transform:scaleX(.90)}}
+html.intro-pending .portfolio-intro.intro-complete .intro-progress{animation:none;transform:scaleX(1);transition:transform 150ms ease}
+html.intro-pending .portfolio-intro.intro-exit{opacity:0;pointer-events:none}
+@media(max-width:800px){.intro-composition{width:min(70vw,55.4vh);width:min(70vw,55.4svh)}.intro-track{height:clamp(4px,1.1vw,8px)}}
+@media(prefers-reduced-motion:reduce){html.intro-pending .portfolio-intro{transition:none}.intro-progress{animation:none;transform:scaleX(1)}html.intro-pending .portfolio-intro.intro-complete .intro-progress{transition:none}}
+
+@media(max-width:800px) and (prefers-reduced-motion:no-preference){.intro-progress{animation-duration:2.5s;}}
+
+/* Keep the original loader motion in sync with the short intro. */
+@media(prefers-reduced-motion:no-preference){html.intro-pending .intro-progress{animation-duration:1.1s;}}

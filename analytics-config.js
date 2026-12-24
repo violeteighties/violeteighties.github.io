@@ -1,0 +1,1 @@
+window.PORTFOLIO_ANALYTICS_ENDPOINT = 'https://portfolio-analytics.viktorrsimonovv.workers.dev/api/portfolio-analytics';

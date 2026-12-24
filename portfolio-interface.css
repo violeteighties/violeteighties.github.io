@@ -1,0 +1,168 @@
+/* Shared portfolio micro-interface. No project artwork, grid or animation rules. */
+:root {
+  --ui-font: Inter, Arial, sans-serif;
+  --ui-ink: #000000;
+  --ui-paper: #F6F6F6;
+  --ui-border: 1px solid var(--ui-ink);
+  --ui-pad-x: 12px;
+  --ui-pad-y: 8px;
+  --ui-gap: 8px;
+  --ui-inset: 12px;
+  --ui-label-size: 14px;
+  --ui-label-line: 18px;
+  --ui-hint-size: 12px;
+  --ui-hint-line: 16px;
+  --ui-fade: 150ms;
+}
+/* The two status labels and Archive descriptions use one visual component. */
+:is(.coming-soon-media,.view-project-media,.archive-captioned) {position:relative;}
+:is(.coming-soon-label,.archive-info) {
+  position:absolute;z-index:2;left:50%;top:50%;right:auto;bottom:auto;
+  transform:translate(-50%,-50%);
+  box-sizing:border-box;width:max-content;max-width:calc(100% - 2 * var(--ui-gap));
+  margin:0;padding:var(--ui-pad-y) var(--ui-pad-x);
+  border:var(--ui-border);border-radius:0;box-shadow:none;
+  background:var(--ui-paper);color:var(--ui-ink);
+  font:400 var(--ui-label-size)/var(--ui-label-line) var(--ui-font);
+  letter-spacing:0;text-align:left;text-transform:none;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity var(--ui-fade) ease,visibility 0s linear var(--ui-fade);
+}
+.coming-soon-label {display:block;white-space:nowrap;}
+/* The nested text in View project is retained; no synthetic width filler. */
+.view-project-label > span {position:static;display:inline;}
+.archive-info {
+  max-width:min(calc(100% - 2 * var(--ui-gap)), 320px);
+  max-height:calc(100% - 2 * var(--ui-gap));
+  overflow:auto;overflow-wrap:anywhere;white-space:normal;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+}
+.archive-info strong {display:block;font:500 var(--ui-label-size)/var(--ui-label-line) var(--ui-font);margin:0;}
+.archive-info p {font:inherit;margin:var(--ui-gap) 0 0;}
+.archive-captioned:focus-visible {outline:2px solid currentColor;outline-offset:-2px;}
+:is(.coming-soon-media,.view-project-media,.archive-captioned) > :is(img,video,.motion-frame) {
+  transition:opacity var(--ui-fade) ease;
+}
+/* Keep the existing focus, tap and hover state machine. */
+.coming-soon-media:is(:focus-visible,.is-coming-soon) .coming-soon-label,
+.view-project-media:is(:focus-visible,:active) .view-project-label,
+.archive-captioned:is(:focus-visible,.archive-info-open) .archive-info {
+  opacity:1;visibility:visible;transition-delay:0s;
+}
+.archive-captioned:is(:focus-visible,.archive-info-open) .archive-info {pointer-events:auto;}
+.coming-soon-media:is(:focus-visible,.is-coming-soon) > :is(img,video,.motion-frame),
+.view-project-media:is(:focus-visible,:active) > :is(img,video,.motion-frame),
+.archive-captioned:is(:focus-visible,.archive-info-open) > :is(img,video,.motion-frame) {opacity:.5;}
+@media (hover:hover) and (pointer:fine) {
+  .coming-soon-media:hover .coming-soon-label,
+  .view-project-media:hover .view-project-label,
+  .archive-captioned:hover .archive-info {opacity:1;visibility:visible;transition-delay:0s;}
+  .archive-captioned:hover .archive-info {pointer-events:auto;}
+  :is(.coming-soon-media,.view-project-media,.archive-captioned):hover > :is(img,video,.motion-frame) {opacity:.5;}
+}
+/* Back uses the exact CV header dimensions, including the responsive safe area.
+   No background or case-specific colour declaration here. */
+.cv-page .cv-header .cv-back {
+  display:flex;align-items:center;justify-content:flex-start;align-self:start;
+  width:100%;height:var(--nav-height);padding:0 var(--grid-left);
+  margin:0;box-sizing:border-box;
+  font:400 var(--fs-name)/var(--lh-name) var(--ui-font);
+  letter-spacing:var(--tracking);
+  transition:opacity var(--ui-fade) ease;
+}
+@media(max-width:800px) {
+  .cv-page.cv-mobile-page .cv-header .cv-back {
+    width:calc(100vw / 3);height:calc(53 * var(--m));
+    padding:0 0 0 max(var(--mobile-gutter),env(safe-area-inset-left,0px));
+    align-self:center;
+  }
+}
+@media(hover:hover) and (pointer:fine) {
+  .cv-page .cv-header .cv-back:hover {opacity:.75;}
+}
+@media(hover:none),(pointer:coarse) {
+  .cv-page .cv-header .cv-back:hover {opacity:1;}
+}
+/* Back: keep native keyboard focus, never underline in any link state. */
+.cv-back {text-decoration:none!important;cursor:pointer;}
+/* Existing hints only; use a stable top-left anchor within the visual's safe area.
+   Stamp anchors retain their authored margins; the hanger uses the panel inset. */
+:is(.zebra-stamp-hint,.inni-hanger-cue) {
+  position:absolute;z-index:2;top:var(--hint-top,var(--ui-inset));left:var(--hint-left,var(--ui-inset));
+  bottom:auto;right:auto;transform:none;display:block;
+  font:400 var(--ui-hint-size)/var(--ui-hint-line) var(--ui-font);
+  letter-spacing:0;text-transform:none;white-space:nowrap;
+  color:var(--ui-ink);background:#fff;border:0;border-radius:0;box-shadow:none;
+  padding:0;margin:0;text-shadow:none;pointer-events:none;
+  max-width:calc(100% - 2 * var(--ui-inset));
+}
+.zebra-stamp-interactive-desktop .zebra-stamp-hint {
+  --hint-left:19.010417%;--hint-top:calc(13.518519% - .5vw - var(--ui-hint-line));
+}
+.zebra-stamp-interactive-mobile .zebra-stamp-hint {
+  --hint-left:7.592593%;--hint-top:calc(22.037037% - 1.5vw - var(--ui-hint-line));
+}
+.zebra-stamp-hint[hidden] {display:none!important;}
+/* Existing controls and links: never change box dimensions on hover. */
+a[href],button:not(:disabled),select:not(:disabled),.archive-captioned,
+.inni-pearl,.inni-mobile-association {cursor:pointer;}
+:is(.coming-soon-media,[aria-disabled="true"],[data-unavailable],button:disabled,select:disabled) {cursor:default;}
+.inni-hanger,.inni-moodboard-strip,.zebra-badge-marquee-mobile,input[type="range"] {cursor:grab;}
+.inni-hanger.hanger-dragging,.inni-moodboard-strip.is-dragging,
+.inni-moodboard-strip.is-dragging .inni-moodboard-thumb,
+.zebra-badge-marquee-mobile:active,input[type="range"]:active {cursor:grabbing;}
+.mobile-shell .profile .type-controls select {border-bottom:var(--ui-border);}
+.mobile-shell .profile .type-controls input[type="range"] {cursor:grab;}
+.mobile-shell .profile .type-controls input[type="range"]:active {cursor:grabbing;}
+/* Preserve existing link geometry and native focus indication. */
+:is(.cv-header,.cv-grid,.topbar,.mobile-sticky-header,footer.bottom-bar) a {text-decoration-thickness:1px;}
+/* Existing consent dialog: same opacity-only entrance, no change to content or layout. */
+@keyframes portfolio-ui-fade-in {from {opacity:0;} to {opacity:1;}}
+@media(prefers-reduced-motion:no-preference) {
+  #pa-consent {animation:portfolio-ui-fade-in var(--ui-fade) ease both!important;}
+}
+@media(prefers-reduced-motion:reduce) {
+  :is(.coming-soon-label,.archive-info),
+  :is(.coming-soon-media,.view-project-media,.archive-captioned) > :is(img,video,.motion-frame),
+  .cv-page .cv-header .cv-back {transition:none;}
+  #pa-consent {animation:none!important;}
+}
+
+/* Typography controls: one shared row, independent of the project category. */
+.mobile-shell .profile .type-controls {
+  --type-control-gap: 8px;
+  --type-group-gap: 20px;
+  grid-template-columns: max-content max-content max-content minmax(0,1fr);
+  grid-template-rows: auto;
+  column-gap: var(--type-control-gap);
+  row-gap: 0;
+  align-items: center;
+  justify-items: start;
+}
+.mobile-shell .profile .type-controls select {
+  width: auto;
+  min-width: 0;
+  margin-right: calc(var(--type-group-gap) - var(--type-control-gap));
+}
+.mobile-shell .profile .type-controls input[type="range"] {
+  width: min(100%, calc(8.125vw - 28px));
+}
+@media (max-width: 800px) {
+  .mobile-shell .profile .type-controls {
+    width: auto;
+    right: var(--mobile-gutter);
+  }
+  .mobile-shell .profile .type-controls input[type="range"] {
+    width: min(100%, calc(108.5 * var(--m)));
+  }
+}
+/* Keep the existing type size and a usable slider on unusually narrow desktops. */
+@media (min-width: 801px) and (max-width: 1050px) {
+  .mobile-shell .profile .type-controls {
+    grid-template-columns: max-content minmax(0,1fr);
+    grid-template-rows: auto auto;
+    row-gap: var(--type-group-gap);
+  }
+  .mobile-shell .profile .type-controls select { margin-right: 0; max-width: 100%; }
+  .mobile-shell .profile .type-controls input[type="range"] { width: min(100%, max(48px, calc(8.125vw - 28px))); }
+}

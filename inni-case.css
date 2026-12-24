@@ -1,0 +1,127 @@
+/* INNI case study: isolated additions; shared site styles are untouched. */
+.inni-project-page .inni-content{background:#fff;overflow:hidden;}
+.inni-project-page .inni-overview{background:#fff;}
+.inni-case-copy{display:grid;grid-template-columns:20.8% minmax(0,39%) 1fr;align-content:start;min-height:calc(var(--row,410) * var(--u));padding:calc(120 * var(--u)) calc(27 * var(--u)) calc(45 * var(--u));color:#000;background:#fff;}
+.inni-case-copy h2,.inni-case-copy h3{margin:0;font:500 calc(30 * var(--u))/1.12 Inter,Arial,sans-serif;letter-spacing:-.04em;}
+.inni-case-copy p{margin:calc(8 * var(--u)) 0 0;font:400 calc(27 * var(--u))/1.24 Inter,Arial,sans-serif;letter-spacing:-.04em;}
+.inni-case-copy .inni-copy-body{min-width:0;}
+.inni-case-asset{display:grid;place-items:center;position:relative;overflow:hidden;margin:0;width:100%;aspect-ratio:var(--ratio,16/9);background:var(--slot-bg,#f6f6f6);}
+.inni-case-asset img{display:block;width:100%;height:100%;object-fit:cover;}
+.inni-case-asset .inni-asset-note{padding:10px 12px;color:#777;font:400 clamp(10px,1vw,17px)/1.3 Inter,Arial,sans-serif;text-align:center;}
+.inni-case-asset[data-loaded] .inni-asset-note{display:none;}
+.inni-case-asset[data-loaded]{background:transparent;}
+.inni-case-pearl-title{position:absolute;z-index:2;left:3.125%;top:3.61%;font-size:calc(27 * var(--u));letter-spacing:-.04em;pointer-events:none;}
+/* INNI Moodboard — eight thumbnails, horizontal scroll and fixed preview. */
+.inni-moodboard{display:grid;grid-template-rows:minmax(0,1fr) min(29%,calc(371 * var(--u)));width:100%;height:calc(100vh - var(--inni-header-height));height:calc(100dvh - var(--inni-header-height));padding:clamp(8px,2.4vh,32px) 0 0;gap:clamp(8px,3.5vh,48px);background:#fff;}
+.inni-moodboard-feature{width:72%;height:100%;min-height:0;margin:0 auto;aspect-ratio:auto;background:#fff;}
+.inni-moodboard-feature img{position:absolute;inset:0;object-fit:contain;}
+.inni-moodboard-strip{display:flex;min-height:0;height:100%;align-items:stretch;gap:8px;position:relative;scroll-behavior:auto;overflow-anchor:none;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y;cursor:grab;user-select:none;}
+.inni-moodboard-strip::-webkit-scrollbar{display:none;}
+.inni-moodboard-thumb{display:block;flex:0 0 auto;height:100%;width:auto;aspect-ratio:var(--thumb-ratio);min-width:0;padding:0;border:0;margin:0;background:#fff;cursor:pointer;}
+.inni-moodboard-thumb .inni-case-asset{height:100%;min-height:0;aspect-ratio:auto;pointer-events:none;background:#fff;}
+.inni-moodboard-thumb img{position:absolute;inset:0;object-fit:contain;object-position:center;pointer-events:none;}
+.inni-moodboard-thumb:focus-visible{outline:2px solid #000;outline-offset:-2px;}
+.inni-moodboard-strip.is-dragging,.inni-moodboard-strip.is-dragging .inni-moodboard-thumb{cursor:grabbing;}
+.inni-pattern-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:calc(100 * var(--u));padding:calc(60 * var(--u)) calc(98 * var(--u)) calc(90 * var(--u));background:#fff;}
+.inni-pattern-trio .inni-case-asset{background:#fff;}
+.inni-pattern-trio .inni-case-asset img{object-fit:contain;}
+.inni-pattern-trio .inni-case-asset:nth-child(2){width:66%;margin:auto;--ratio:345/532;}
+.inni-colors{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,1fr);height:calc(963 * var(--u));padding:0 calc(27 * var(--u));gap:0;}
+.inni-color{display:grid;place-items:center;font-size:calc(30 * var(--u));font-weight:500;letter-spacing:-.04em;line-height:1;background:var(--color);color:var(--ink,#000);}
+.inni-color:nth-child(odd){border-radius:1000px 0 0 1000px;}.inni-color:nth-child(even){border-radius:0 1000px 1000px 0;}
+.inni-type{position:relative;display:grid;grid-template-rows:auto 1fr auto;min-height:calc(var(--type-height) * var(--u));padding:calc(60 * var(--u)) calc(62 * var(--u)) calc(100 * var(--u));background:var(--type-bg);color:var(--type-ink);}
+.inni-type h3{margin:0;font:400 calc(59.335 * var(--u))/1.05 Inter,Arial,sans-serif;letter-spacing:-.04em;}
+.inni-type-alphabet{align-self:center;justify-self:center;width:96%;font-size:calc(168 * var(--u));line-height:1.15;letter-spacing:-.04em;text-align:center;}
+.inni-type-custom .inni-type-alphabet{font-family:INNI,Georgia,'Times New Roman',serif;letter-spacing:.025em;}
+.inni-type-secondary .inni-type-alphabet{font-family:Inter,Arial,sans-serif;}
+.inni-type p{margin:0 calc(24 * var(--u));font:400 calc(30 * var(--u))/1.40 Inter,Arial,sans-serif;letter-spacing:-.04em;}
+.inni-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;}
+.inni-hanger-drawing{display:block;width:100%;aspect-ratio:16/9;margin:0;padding:0;background:#fff;overflow:hidden;}
+.inni-hanger-drawing img{display:block;width:100%;height:100%;object-fit:contain;margin:0;padding:0;}
+.inni-case-end{min-height:calc(350 * var(--u));background:#fff;}
+@media(min-width:801px){
+ .inni-project-page :is(.inni-pearl,.inni-gradient){height:auto;aspect-ratio:16/9;}
+ .inni-project-page .inni-hero{height:calc(100vh - var(--inni-header-height));height:calc(100dvh - var(--inni-header-height));min-height:0;aspect-ratio:auto;}
+ .inni-project-page .inni-hero video,.inni-project-page .inni-hero .motion-frame > :is(img,video),.inni-project-page .inni-hero .motion-fallback{object-fit:cover;object-position:center;}
+ .inni-project-page .inni-overview{min-height:calc(424 * var(--u));padding-top:calc(92 * var(--u));}
+}
+@media(max-width:800px){
+ .inni-case-copy{min-height:0;grid-template-columns:1fr;gap:24px;padding:36px 16px 48px 12px;}
+ .inni-case-copy h2,.inni-case-copy h3,.inni-case-copy p{font-size:18px;}
+ .inni-case-copy p{margin-top:6px;}
+ .inni-case-pearl-title{font-size:14px;}
+ .inni-moodboard{grid-template-rows:minmax(0,1fr) min(26%,35vw);padding:clamp(8px,2vh,20px) 0 0;gap:clamp(8px,2.5vh,24px);}
+ .inni-moodboard-feature{width:94%;margin:0 auto;}
+ .inni-moodboard-strip{gap:6px;}
+ .inni-pattern-trio{grid-template-columns:1fr;gap:clamp(16px,5vw,28px);padding:9vw 5vw;}
+ .inni-pattern-trio .inni-case-asset:nth-child(2){width:100%;margin:0;--ratio:345/532;}
+ .inni-colors{width:min(92vw,520px);height:auto;aspect-ratio:1.62 / 1;margin:0 auto;padding:0 2vw;}.inni-color{font-size:12px;}
+ .inni-type{min-height:0;gap:32px;padding:20px 16px 28px;}
+ .inni-type h3{font-size:20px;}.inni-type-alphabet{font-size:8.6vw;width:100%;}.inni-type p{font-size:14px;margin:0;}
+ .inni-pair{grid-template-columns:1fr;}
+ .inni-case-end{min-height:48px;}
+}
+
+
+/* Custom Typeface: actual INNI uppercase specimen, one viewport under the navigation. */
+@font-face{font-family:INNI-Specimen;src:url(data:font/woff2;base64,d09GMgABAAAAAAkwAAsAAAAADxwAAAjiAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAG4IkBmAAPAqUeJFCATYCJANwCzoABCAFgWAHIBtrDEAehXHDXerL+jJZTKZyEBFEtWw9sxM+ElLSKTkkSITFISxGISzKYQwKdcZQPz/w2+wRKvYKo3DJtrtTjEL7MDASwQzEKFQQAyOxIpati8aPseggyJvwx0Q9CKYUbDr+/6+1jfPAm3gULRWvhEwpd/y/+XMWUW9iFhKpzRLFm1gjbimE2jdiQ5xVaLPtjQgHRN8+hQAM4ABd0BQ7ZxrIxYWyE0AODPjV4FsUG5mSADjgqw8M9KaeXLENnHAGjSiyqIMjkVEYrAqOYQY8ioFVkAL9ixB/hxBPCUfraAPhAytWEUrVgErlgz2omzqwkwqLeXOvB7/DqZd6I3sr4uspSR02qyWqozpZZ1vyuj+IFatC1YAYGHB5AXq6F/igiV+W/8ZBjqC/WaW3X3k7tgMa+KLGC0FKiMfCCUWrgNZRV2UvrI/L9VcnW5IbOV0v3gOaGOCmqtV9llo38oMkRmoh8igtrIKc9M4N8mr6OptwKhtkN2xUUsqFOn2XrPEGNVnFTfJSvAnhvw0NsPLcd3Lpv8ZGkJm+qY0gdIU4oZDGn+RH4pVDmpoVp0XavClEK5TLYsbz5AVLXA3PQs/BXlIcBo8eisLKCkQch8pDgGmiRqAWHloqrykXcjy8JSGta2FIox253FasWvGaH1B3qWKxcjrLlYbJCS61CYiip1glbx4PTR9DDOWwsodF2sIMGaz8sEhEnGk8m7cRPXbjxjGFppPLOQ2FzRPkE4kWFJuPO0TzOa0nl04exctN+6h+zWsozH2BL9K1qzAyYwiym0sLpAv7GPUg7OE0WRpWXoyeF+R6yzDE5LAtPJ68zHIl4HU4/qjq6Zi61A/skB26n8igag6XElk+aEVWyNv0iizRG0Tm7lot/ZKcTFxlvSvPfSUbGpNafeGHo0bB/cnZc69b+3j331oAP7JI2iikTKunGeLrs7rCFiFN8xCory0Gi6ppMXerHqu8akXurF/oJdGzapHr7WSsdr8jDXO9VuNm+hNFffmrvXmudKxWhtPbaplyF2k2paa9Nh1+XEUCAbQpYx7KnHc3U1yDWYrYmFiHuVy1LCb5WWgsByvEjB7L46xnoDN562jOJcZ6/9rabMzBtORo/04fdcbS7iw0vRYavEmDRhnW9Nr6Hq6gtx3RpKFDnvUaCG+i4F1Om1MGdzz+TSW5MhEU5sz0P2/1XgejIDPIy3H7HcsKnWeZKV7HXVyYJpxbdakO5wob93jF6fZg2MtAkLDkcwSiP22Stb1oWkk25qR4upcUNFaKN4mt2cxmH8+umCBXQYVLAPj99JvreXIelZRF7bNvLkicNROmp5vdSJxu5u+zjSp7UuqZqWPPcv7tJaj8FXhjtPUZTbG9/ahue7r/v38FVFT8dgMckVwh+OS52F572xXf1++iUf1ycfRzQGU7/yWISH5OXwWNFhqm20I1BgVZC5RPpVdz//vVdxAkiGSPa/D5/GLrHZSp0nNaLozPD2u6ztXO37MiWplbOdyv9rSCsqcgruQx1GhyUQaFYX9oP1A+oLAo4X+oANJrcDB4QNoZ3V5VIXetrvqsz7VnBja/lPVc5oy99Bk70C7Ym+hvMijaU/AI5tdxlKWlQ0fKlI0/6wS1pyh9r9UKl2uzxj04UHraKda9bReVuGwcaWSnR8GS+Ojok6gzQQwbtXKDmq0u9bjAW+N9z32UOzt9Ffoe3R7C+dWyP1BAwp78mL+SmZ6ZvXI/ewWU5SGvChFmOpOPPM5GQBlIMMjYtucg6qzFlj+rYQcW4l8X3qcN8F9+zB4PGSL+v0WC6zpvZlNaPCrRjrHGTsBZ1DXUJcwBFLXgPhRF8ouWmyP/3bVrf7i9YNt2ocLD0Cl2/7J0TNPtZ+zboBQkoslI/jUwqaUbaMRwHWA2cw+D2CRIEMmFhDMkgpBU0oYAftsDfMkDVwJFhaCv4lrzQGP6AcgGqWEydiG8WXg+/HLV1dWcq5BZD/cHZMzNMOoCli7ylkAPmHWUanQgMt71jK7U3p7igATkoGrUu+oS84hDR3HqXotVLjdFCRKQg5ho8IL419srLW8Dh/ro19PY9Au9LY+8axIXSn79rfsHxIfOcozIYUtOgk21u4dNGYc5TI4E82NKNSZINN71nK7UUeskUX7v+MSTuDx51beXu59dNufLP44/OnE93lG8poOu1PV8eRwdVH0p5gi1szh1n8Ual5uiBAnISAzzKLUDJUuyxIFjEPQ6codemOF3ZbQ1Y6cu7u3tBSSiHItOXCj9BT3rqcOnL4aMLsv4BOMM47J4ZldocXwzP+/oVMYroTp49e0sdHVLcXSkxCW7CPTs1g/v+pxXdKYiNfDkQNWKa5afQDWNFJzBeOfPTskNqDRy44zR/ZtCqLbxHPc2Y++NbVvWBOxLRazA2YECoUP6pXF3EGsme80Ac+LmStMyVoC07yzRHZ4IhR/WN6HpOrutQJEgX+EjqFy3My1JcXEpStW5KKT6SsJzdqnbg4bBK365uSdOSK8tRYEzyKKUBbUzd9VodxMXbuYtEM7ORpzYEnCCgJ9V/9pJ1iJ+G1thTzLrxP3E4/hHSYqfMgIPN8UfVBGbTlyUj19UYAcp6gdxFqXZC0pnJ0FcRF6mNmvhIvJvWs5sOvlWPVWtoGmVWu9oaWLpVX+XXa+uRzj6FuIp+bF1lWmYSVh+7ePhs6oYQmra/c+c+6mq4YQhvIiuCRaXxQH1DVQGCSyfs/0beoFdeb7ot/88OVje7DOuSZ6BBB2hYLx0PyVuDFwnryQLJCgANFA/47+q6v5tfQxUDVvLP7HhHIjQcoDshTD/wo5NEBdDkOq/WR4FSXHsfe4uYOsbuHbSSvnq4V6Qmo/gRGOaLzshMQg12WvNV7zmekKsv4QRROQlP+n929CDBZHhDa7hBHF9yNrAGMwFCtwa8PKfWCxWsqMHSDkKU9DLaXCOQo7BCo7kkWEUo5lQcR37A3gSSTRpxBFKCr7ff2Huf+igBQlSYN0cNxtiWqwy8CpMk+ky8uWpxJBIApp1bK6VOgxwZeVMBAAA) format("woff2");font-style:normal;font-weight:400;font-display:swap;}
+ .inni-type-custom{height:calc(100vh - var(--inni-header-height));height:calc(100dvh - var(--inni-header-height));min-height:0;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(8px,2.4dvh,28px);padding:clamp(12px,3.8dvh,48px) 3.25% clamp(12px,4.2dvh,52px);scroll-margin-top:var(--inni-header-height);}
+.inni-type-custom h3{font-size:clamp(18px,min(3.1vw,5.5dvh),60px);}
+.inni-type-custom .inni-type-alphabet{width:100%;height:100%;min-height:0;min-width:0;display:grid;align-content:center;container-type:size;font-family:INNI-Specimen,serif;font-weight:400;letter-spacing:0;text-transform:uppercase;}
+.inni-type-custom .inni-type-alphabet span{display:block;white-space:nowrap;font-size:min(10.2cqw,26cqh);line-height:1.13;letter-spacing:.012em;text-align:center;}
+.inni-type-custom p{font-size:clamp(12px,min(1.5625vw,2.8dvh),30px);line-height:1.36;margin:0 1.2%;}
+@media(max-width:800px){.inni-type-custom{padding:clamp(12px,3dvh,26px) 4vw;gap:clamp(8px,2dvh,20px);}.inni-type-custom h3{font-size:20px;}.inni-type-custom p{font-size:clamp(12px,3.6vw,15px);margin:0;}}
+@media(max-height:450px) and (orientation:landscape){.inni-type-custom{padding:8px 3.25%;gap:5px;}.inni-type-custom h3{font-size:16px;}.inni-type-custom p{font-size:11px;line-height:1.2;}}
+
+/* INNI campaign: full-width lead and edge-to-edge pair. */
+.inni-campaign{display:block;width:100%;margin:0;padding:0;background:#151c22;line-height:0;}
+.inni-campaign-photo{display:block;min-width:0;width:100%;margin:0;padding:0;}
+.inni-campaign-photo picture,.inni-campaign-photo img{display:block;width:100%;height:auto;margin:0;padding:0;line-height:0;vertical-align:top;}
+.inni-campaign-pair{align-items:start;gap:0;margin:0;padding:0;}
+@media(min-width:801px){.inni-campaign-pair .inni-campaign-photo{aspect-ratio:16/9;overflow:hidden;}.inni-campaign-pair .inni-campaign-photo picture,.inni-campaign-pair .inni-campaign-photo img{height:100%;object-fit:cover;}}
+
+/* Post-hanger photography: identical 16:9 tiles, no seams. */
+.inni-after-hanger{display:block;width:100%;margin:0;padding:0;line-height:0;}
+.inni-after-hanger .inni-campaign-photo{aspect-ratio:16/9;overflow:hidden;border:0;}
+.inni-after-hanger .inni-campaign-photo picture,.inni-after-hanger .inni-campaign-photo img{display:block;width:100%;height:100%;object-fit:cover;border:0;}
+.inni-after-hanger .inni-campaign-pair{gap:0;margin:0;padding:0;}
+
+/* Color: one mobile viewport below the navigation; desktop layout unchanged. */
+.inni-color-screen{display:contents;}
+@media (max-width:800px){
+ .inni-color-screen{display:flex;flex-direction:column;justify-content:flex-start;min-height:0;height:auto;padding-bottom:24px;gap:0;background:#fff;scroll-margin-top:var(--inni-header-height);}
+ .inni-color-screen .inni-case-copy{flex:0 0 auto;padding-top:36px;padding-bottom:24px;}
+ .inni-color-screen .inni-colors{flex:0 0 auto;width:min(92vw,520px);height:auto;aspect-ratio:1.62 / 1;min-height:0;max-height:none;margin:0 auto;}
+}
+
+
+/* Website film — original 16:9 frame on desktop and mobile. */
+.inni-project-page .inni-website-film{position:relative;display:block;width:100%;aspect-ratio:16/9;margin:0;padding:0;overflow:hidden;background:#fff;line-height:0;}
+.inni-project-page .inni-website-film > video{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;object-fit:contain;object-position:center;}
+
+/* Final email campaign slide — desktop only, original 16:9 composition. */
+.inni-project-page .inni-final-slide{display:none;margin:0;padding:0;}
+@media(min-width:801px){
+ .inni-project-page .inni-final-slide{display:block;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden;line-height:0;}
+ .inni-project-page .inni-final-slide img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;margin:0;padding:0;}
+}
+
+
+/* Curator’s World — standalone desktop mini-game, between website and stories. */
+.inni-project-page .inni-curator-world{display:none;}
+@media(min-width:801px){
+ .inni-project-page .inni-curator-world{display:block;width:100%;aspect-ratio:16/9;min-height:640px;margin:0;padding:0;background:#e8e8e6;overflow:hidden;}
+ .inni-project-page .inni-curator-world iframe{display:block;width:100%;height:100%;border:0;}
+}
+
+/* Full viewport buyer experience, desktop only. */
+.inni-project-page .inni-game-heading{display:none;}
+@media(min-width:801px){
+ .inni-project-page .inni-game-heading{display:grid;}
+ .inni-project-page .inni-curator-world{width:100%;height:calc(100vh - var(--inni-header-height));height:calc(100dvh - var(--inni-header-height));min-height:0;aspect-ratio:auto;background:#fff;scroll-margin-top:var(--inni-header-height);}
+ .inni-project-page .inni-curator-world iframe{width:100%;height:100%;background:#fff;}
+}
+
+/* WEB film: preserve the entire frame on every viewport. */
+.inni-project-page .inni-website-film > .motion-frame{position:absolute;inset:0;width:100%;height:100%;margin:0;}
+.inni-project-page .inni-website-film :is(video,.motion-fallback,.motion-frame > img){display:block;width:100%;height:100%;object-fit:contain;object-position:center;}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" class="mobile-shell-root">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-n7j6Ps3AI41tAegIe3jxJfjh6d77kYprdrSmyDkJxpc='; script-src-attr 'none';"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#01ab3f" media="(max-width:800px)">
+<title>Vitya Simonov — KV &amp; Projects</title>
+<link rel="icon" href="images/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/png" href="images/favicon.png" sizes="561x561">
+<link rel="stylesheet" href="style.css?v=20261215-ui-1">
+<link rel="stylesheet" href="projects.css">
+<link rel="stylesheet" href="selected-mobile.css?v=96">
+<link rel="stylesheet" href="mobile-motion.css?v=92">
+<script src="mobile-motion.js?v=perf-20261215-1" defer></script>
+<link rel="stylesheet" href="portfolio-grid.css?v=20261215-ui-1">
+<link rel="stylesheet" href="portfolio-interface.css?v=20261215-controls-1">
+<link rel="stylesheet" href="portfolio-mobile-final.css?v=1" media="(max-width:800px)">
+<link rel="stylesheet" href="project-categories.css?v=20261221-mobile-1">
+<link rel="stylesheet" href="portfolio-about-safe-zone.css">
+<style>
+.work.sos .caption .award-level,
+.work.yandex .caption .award-level {
+  display: inline-block;
+  vertical-align: baseline;
+  padding: 2px;
+  line-height: 1;
+  color: #000;
+  white-space: nowrap;
+}
+.work.sos .caption .award-berlin { background-color: #AD0025; color: #fff; }
+.work.sos .caption .award-apple { background-color: #FF1B02; color: #fff; }
+.work.sos .caption .award-adcr { background-color: #000; color: #fff; }
+.work.yandex .caption .award-gold { background-color: #FFD700; }
+.work.yandex .caption .award-bronze { background-color: #CD7F32; }
+.mobile-shell .works .work .caption p br.mobile-caption-break { display: none; }
+@media (max-width: 800px) {
+  .mobile-shell .works .work .caption p br.mobile-caption-break { display: inline; }
+}
+</style>
+</head>
+<body class="mobile-shell">
+<header class="mobile-only mobile-sticky-header" aria-label="Portfolio navigation">
+  <a class="mobile-name" href="index.html">Vitya Simonov</a>
+  <div class="mobile-links"><a href="cv.html">CV</a> / <a href="archive.html">Archive</a></div>
+</header>
+<div class="layout">
+  <aside class="sidebar" aria-label="Portfolio navigation">
+    <div class="profile">
+      <a class="name desktop-only" href="index.html">Vitya Simonov</a>
+      <div class="about-label">About me</div>
+      <h1 class="about-text" id="aboutText"><span>Graphic designer working across brand identities and visual systems, with a focus on typography, form and graphic experimentation. I explore how unconventional visual ideas can evolve into cohesive brand systems.</span></h1>
+      <button class="mobile-only mobile-controls-toggle" type="button" aria-label="Show or hide type controls" aria-expanded="true" aria-controls="typeControls"></button>
+      <div class="type-controls" id="typeControls"><label for="weight">Style</label><select id="weight" aria-label="Font style"><option value="400" selected>Regular</option><option value="500">Medium</option><option value="600">Semibold</option><option value="700">Bold</option></select><label for="size">Size</label><input id="size" type="range" min="30" max="70" value="48" aria-label="Text size"></div>
+    </div>
+    <button class="mobile-menu-toggle" style="--mobile-active-color:#FFBE45" type="button" aria-expanded="false" aria-controls="mobileNavigation">KV &amp; Projects</button>
+    <nav class="menu mobile-section-nav" id="mobileNavigation"><a class="all-works" href="index.html">Selected Works</a><a href="branding.html">Branding</a><a href="projects.html" aria-current="page">KV &amp; Projects</a><a href="ai.html">Ai works</a></nav>
+  </aside>
+  <div class="main">
+    <header class="topbar"><div class="specialty">Branding, Typography &amp; Digital Design</div><div class="tags"><span>Commercial projects</span>, <span>independent work</span>, <span>experiments</span></div><div class="links"><a href="cv.html">CV</a> / <a href="archive.html">Archive</a></div></header>
+    <main class="works">
+      <article class="work slavmo" id="slavmo"><h2 class="has-project-category"><span class="project-name">Slavmo</span> <span class="project-category">Packaging Design</span></h2><div class="strip slavmo-strip" tabindex="0" aria-label="Slavmo project images"><div class="slavmo-track"><div class="slavmo-sequence"><img src="images/slavmo-01.jpg" alt="Slavmo logo in cream" width="1920" height="1080" decoding="async"><img src="images/slavmo-02.jpg" alt="Slavmo strawberry curd bar packaging" width="1920" height="1080" decoding="async"><img src="images/slavmo-03.jpg" alt="Slavmo cream cartons" width="1920" height="1080" decoding="async"></div><div class="slavmo-sequence" aria-hidden="true"><img src="images/slavmo-01.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"><img src="images/slavmo-02.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"><img src="images/slavmo-03.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div></div></div><div class="caption"><p>Contribution: packaging design for dairy products inspired by traditional Karelian patterns</p></div></article>
+      <article class="work sos" id="sos"><h2 class="has-project-category"><span class="project-name">SOS Children’s Villages</span> <span class="project-category">Charity Campaign</span></h2><div aria-label="SOS project images" class="strip sos-strip" tabindex="0"><div class="sos-track"><div class="sos-sequence"><img src="images/sos-01.jpg" alt="SOS Children’s Villages campaign key visual with puppet characters and handwritten title" width="1920" height="1080" loading="lazy" decoding="async"><img src="images/sos-02.jpg" alt="SOS Children’s Villages campaign T-shirt with illustrated dragonfly wings" width="1920" height="1080" loading="lazy" decoding="async"><img src="images/sos-03.jpg" alt="Behind the scenes puppet character photo with sketch reference" width="1920" height="1080" loading="lazy" decoding="async"><img src="images/sos-04.jpg" alt="Illustration of children with translucent dragonfly wings in a canteen" width="1920" height="1080" loading="lazy" decoding="async"><img src="images/sos-05.jpg" alt="Puppet character concept photo with sketch reference" width="1920" height="1080" loading="lazy" decoding="async"></div><div class="sos-sequence" aria-hidden="true"><img src="images/sos-01.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"><img src="images/sos-02.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"><img src="images/sos-03.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"><img src="images/sos-04.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"><img src="images/sos-05.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div></div></div><div class="caption"><p>Contribution: visual direction during pre-production, <br class="mobile-caption-break">key visuals, digital assets<br>Results: approximately RUB 5 million raised, around 31 awards won including <span class="award-level award-berlin">Berlin Commercial</span>, <span class="award-level award-apple">Red Apple</span>, <br class="mobile-caption-break">and <span class="award-level award-adcr">ADCR</span></p></div></article>
+      <article class="work yandex" id="yandex"><h2 class="has-project-category"><span class="project-name">Yandex</span> <span class="project-category">Digital Commercial</span></h2><div aria-label="Yandex project media" class="strip yandex-strip" tabindex="0"><div class="yandex-track"><div class="yandex-sequence"><video data-src="images/yandex-01.mp4" autoplay muted loop playsinline preload="none" aria-label="Yandex campaign video" width="960" height="540" poster="images/motion/yandex-01-still.webp" data-portfolio-video></video><img src="images/yandex-02.jpg" alt="Yandex × Soda Luv" width="1079" height="1080" loading="lazy" decoding="async"><img src="images/yandex-03.jpg" alt="Yandex recommendations campaign" width="1920" height="1080" loading="lazy" decoding="async"></div><div class="yandex-sequence" aria-hidden="true"><video data-src="images/yandex-01.mp4" autoplay muted loop playsinline preload="none" aria-hidden="true" width="960" height="540" poster="images/motion/yandex-01-still.webp" data-portfolio-video></video><img src="images/yandex-02.jpg" alt="" width="1079" height="1080" loading="lazy" decoding="async"><img src="images/yandex-03.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div></div></div><div class="caption"><p>Contribution: key visuals across multiple <br class="mobile-caption-break">formats, animation<br>Project Awards: <span class="award-level award-gold">Gold</span> at ADCR Awards (2026), <br class="mobile-caption-break"><span class="award-level award-bronze">Bronze</span> at G8 (2026)</p></div></article>
+      <article class="work hh" id="hh"><h2 class="has-project-category"><span class="project-name">hh.ru</span> <span class="project-category">Special Project</span></h2><div aria-label="Retro Taxi campaign" class="strip hh-strip" tabindex="0"><div class="hh-track"><div class="hh-sequence"><video data-src="images/hh-01.mp4" autoplay muted loop playsinline preload="none" aria-label="hh.ru campaign video" width="1920" height="1080" poster="images/motion/hh-01-still.webp" data-portfolio-video></video><img alt="Retro Taxi campaign" src="images/hh-02.webp"/ loading="lazy" decoding="async"><img alt="Retro Taxi on the road" src="images/hh-03.webp"/ loading="lazy" decoding="async"><img alt="Retro Taxi close-up" src="images/hh-04.webp"/ loading="lazy" decoding="async"></div><div class="hh-sequence" aria-hidden="true"><video data-src="images/hh-01.mp4" autoplay muted loop playsinline preload="none" aria-hidden="true" width="1920" height="1080" poster="images/motion/hh-01-still.webp" data-portfolio-video></video><img alt="" src="images/hh-02.webp"/ loading="lazy" decoding="async"><img alt="" src="images/hh-03.webp"/ loading="lazy" decoding="async"><img alt="" src="images/hh-04.webp"/ loading="lazy" decoding="async"></div></div></div><div class="caption"><p>Contribution: custom lettering, vehicle graphics, <br class="mobile-caption-break">design and production of all print-ready materials</p></div></article>
+      <article class="work hazzys" id="hazzys"><h2>Hazzys font</h2><div class="media missing coming-soon-media" data-file="hazzys.jpg" tabindex="0"><span class="coming-soon-label">Coming soon</span></div><div class="caption"><p>Contribution: Custom typeface inspired by the lettering <br class="mobile-caption-break">in 19th-century English engravings</p></div></article>
+    </main>
+  </div>
+</div>
+<footer class="bottom-bar"><div class="footer-status">Open for work<br>Updated 01.11.26</div><div class="footer-contacts"><a href="https://t.me/vityasimka" target="_blank" rel="noopener noreferrer">Telegram</a><br><a href="mailto:viktorrsimonovv@gmail.com">Gmail</a></div><div class="footer-analytics"></div></footer>
+<script src="script.js?v=20261221-about-safe-zone-1" defer></script>
+<script>
+(()=>{const toggle=document.querySelector('.mobile-controls-toggle'),profile=document.querySelector('.profile');
+ const range=document.querySelector('#size'),mq=matchMedia('(max-width:800px)');let desktopSize=range.value,mobileSize='46',onMobile=null;const syncRange=()=>{if(onMobile===mq.matches)return;if(onMobile===true)mobileSize=range.value;else if(onMobile===false)desktopSize=range.value;onMobile=mq.matches;range.min=onMobile?'26':'30';range.max=onMobile?'52':'70';range.value=onMobile?mobileSize:desktopSize;};syncRange();window.addEventListener('resize',syncRange);
+ toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));profile.classList.toggle('controls-collapsed',!open);});
+})();
+</script>
+<script src="mobile-menu.js?v=2" defer></script>
+<script src="footer-safe-area.js?v=86" defer></script>
+<script src="analytics-config.js?v=1" defer></script>
+<script src="portfolio-analytics.js?v=github-pages-1" defer></script>
+<script src="portfolio-performance.js?v=1" defer></script>
+</body></html>

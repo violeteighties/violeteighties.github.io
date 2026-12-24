@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" class="mobile-shell-root">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-n7j6Ps3AI41tAegIe3jxJfjh6d77kYprdrSmyDkJxpc='; script-src-attr 'none';"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#01ab3f" media="(max-width:800px)">
+<title>Vitya Simonov — Branding</title>
+<link rel="icon" href="images/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/png" href="images/favicon.png" sizes="561x561">
+<link rel="stylesheet" href="style.css?v=20261215-ui-1">
+<link rel="stylesheet" href="branding.css">
+<link rel="stylesheet" href="selected-mobile.css?v=96">
+<link rel="stylesheet" href="mobile-motion.css?v=92">
+<script src="mobile-motion.js?v=perf-20261215-1" defer></script>
+<link rel="stylesheet" href="portfolio-grid.css?v=20261215-ui-1">
+<link rel="stylesheet" href="portfolio-interface.css?v=20261215-controls-1">
+<link rel="stylesheet" href="portfolio-mobile-final.css?v=1" media="(max-width:800px)">
+<link rel="stylesheet" href="project-categories.css?v=20261221-mobile-1">
+<link rel="stylesheet" href="portfolio-about-safe-zone.css">
+<style>
+.mobile-shell .works .work .caption p br.mobile-caption-break { display: none; }
+@media (max-width: 800px) {
+  .mobile-shell .works .work .caption p br.mobile-caption-break { display: inline; }
+}
+</style>
+</head>
+<body class="mobile-shell">
+<header class="mobile-only mobile-sticky-header" aria-label="Portfolio navigation">
+  <a class="mobile-name" href="index.html">Vitya Simonov</a>
+  <div class="mobile-links"><a href="cv.html">CV</a> / <a href="archive.html">Archive</a></div>
+</header>
+<div class="layout">
+  <aside class="sidebar" aria-label="Portfolio navigation">
+    <div class="profile">
+      <a class="name desktop-only" href="index.html">Vitya Simonov</a>
+      <div class="about-label">About me</div>
+      <h1 class="about-text" id="aboutText"><span>Graphic designer working across brand identities and visual systems, with a focus on typography, form and graphic experimentation. I explore how unconventional visual ideas can evolve into cohesive brand systems.</span></h1>
+      <button class="mobile-only mobile-controls-toggle" type="button" aria-label="Show or hide type controls" aria-expanded="true" aria-controls="typeControls"></button>
+      <div class="type-controls" id="typeControls"><label for="weight">Style</label><select id="weight" aria-label="Font style"><option value="400" selected>Regular</option><option value="500">Medium</option><option value="600">Semibold</option><option value="700">Bold</option></select><label for="size">Size</label><input id="size" type="range" min="30" max="70" value="48" aria-label="Text size"></div>
+    </div>
+    <button class="mobile-menu-toggle" style="--mobile-active-color:#79CBE4" type="button" aria-expanded="false" aria-controls="mobileNavigation">Branding</button>
+    <nav class="menu mobile-section-nav" id="mobileNavigation"><a class="all-works" href="index.html">Selected Works</a><a href="branding.html" aria-current="page">Branding</a><a href="projects.html">KV &amp; Projects</a><a href="ai.html">Ai works</a></nav>
+  </aside>
+  <div class="main">
+    <header class="topbar"><div class="specialty">Branding, Typography &amp; Digital Design</div><div class="tags"><span>Commercial projects</span>, <span>independent work</span>, <span>experiments</span></div><div class="links"><a href="cv.html">CV</a> / <a href="archive.html">Archive</a></div></header>
+    <main class="works">
+      <article class="work zebra" id="zebra-hero"><h2 class="has-project-category"><span class="project-name">Zebra Hero</span> <span class="project-category">Brand Identity</span></h2><a class="media view-project-media" href="zebra.html?from=branding" aria-label="Open Zebra Hero project"><video data-src="images/zebra-hero.m4v" poster="images/zebra-preview.png" autoplay muted loop playsinline preload="none" aria-label="Zebra Hero animated identity" data-portfolio-video></video><span class="coming-soon-label view-project-label" aria-hidden="true"><span>View project</span></span></a><div class="caption"><p>Contribution: in-house brand identity <br class="mobile-caption-break">for the creative agency</p></div></article>
+      <article class="work inni" id="inni"><h2 class="has-project-category"><span class="project-name">inni</span> <span class="project-category">Brand Identity</span></h2><a class="media view-project-media" href="inni.html?from=branding" aria-label="Open inni project"><video data-src="images/inni.m4v" poster="images/inni-poster.jpg" autoplay muted loop playsinline preload="none" aria-label="inni animated pearl identity" data-portfolio-video></video><span class="coming-soon-label view-project-label" aria-hidden="true"><span>View project</span></span></a><div class="caption"><p>Contribution: full visual identity for a Pan-Asian concept store and media platform dedicated to Korean culture</p></div></article>
+      <article class="work filtr" id="filtr"><h2 class="has-project-category"><span class="project-name">Filtr</span> <span class="project-category">Brand Identity</span></h2><div class="media coming-soon-media" tabindex="0"><video data-src="images/filtr.m4v" poster="images/filtr-poster.jpg" autoplay muted loop playsinline preload="none" aria-label="Filtr animated identity" data-portfolio-video></video><span class="coming-soon-label">Coming soon</span></div><div class="caption"><p>Contribution: Full visual identity for a social media platform covering urban culture and lifestyle</p></div></article>
+      <article class="work dream-pole" id="dream-pole"><h2 class="has-project-category"><span class="project-name">Dream Pole</span> <span class="project-category">Brand Identity</span></h2><div class="media coming-soon-media" tabindex="0"><video data-src="images/dream-pole.m4v" poster="images/dream-pole-poster.jpg" autoplay muted loop playsinline preload="none" aria-label="Dream Pole animated visual identity" data-portfolio-video></video><span class="coming-soon-label">Coming soon</span></div><div class="caption"><p>Contribution: full visual identity for a pole dance studio</p></div></article>
+    </main>
+  </div>
+</div>
+<footer class="bottom-bar"><div class="footer-status">Open for work<br>Updated 01.11.26</div><div class="footer-contacts"><a href="https://t.me/vityasimka" target="_blank" rel="noopener noreferrer">Telegram</a><br><a href="mailto:viktorrsimonovv@gmail.com">Gmail</a></div><div class="footer-analytics"></div></footer>
+<script src="script.js?v=20261221-about-safe-zone-1" defer></script>
+<script>
+(()=>{const toggle=document.querySelector('.mobile-controls-toggle'),profile=document.querySelector('.profile');
+ const range=document.querySelector('#size'),mq=matchMedia('(max-width:800px)');let desktopSize=range.value,mobileSize='46',onMobile=null;const syncRange=()=>{if(onMobile===mq.matches)return;if(onMobile===true)mobileSize=range.value;else if(onMobile===false)desktopSize=range.value;onMobile=mq.matches;range.min=onMobile?'26':'30';range.max=onMobile?'52':'70';range.value=onMobile?mobileSize:desktopSize;};syncRange();window.addEventListener('resize',syncRange);
+ toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));profile.classList.toggle('controls-collapsed',!open);});
+})();
+</script>
+<script src="mobile-menu.js?v=2" defer></script>
+<script src="footer-safe-area.js?v=86" defer></script>
+<script src="analytics-config.js?v=1" defer></script>
+<script src="portfolio-analytics.js?v=github-pages-1" defer></script>
+<script src="portfolio-performance.js?v=1" defer></script>
+</body></html>

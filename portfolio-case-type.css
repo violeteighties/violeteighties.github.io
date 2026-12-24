@@ -1,0 +1,72 @@
+/* Editorial text in Zebra Hero and INNI. Reuse the catalogue typography
+   tokens from portfolio-grid.css and hint tokens from portfolio-interface.css.
+   No independent type scale, no changes to project artwork or horizontal tracks. */
+.zebra-project-page .zebra-desktop-case .zebra-copy :is(h1,h2),
+.inni-project-page :is(.inni-overview h1,.inni-overview-item h2,.inni-case-copy h2,.inni-case-copy h3),
+.inni-project-page .inni-case-pearl-title {
+  font:var(--regular) var(--fs-title)/var(--lh-title) var(--interface-font);
+  letter-spacing:var(--tracking);
+  white-space:normal;
+  overflow-wrap:break-word;
+}
+.zebra-project-page .zebra-desktop-case .zebra-copy :is(h1,h2),
+.inni-project-page :is(.inni-overview h1,.inni-overview-item h2,.inni-case-copy h2,.inni-case-copy h3) {margin:0;}
+.zebra-project-page .zebra-desktop-case .zebra-copy p,
+.inni-project-page :is(.inni-overview-item,.inni-overview-item p,.inni-case-copy p,.inni-case-asset .inni-asset-note) {
+  font:var(--regular) var(--fs-small)/var(--lh-small) var(--interface-font);
+  letter-spacing:var(--tracking);
+  white-space:normal;
+  overflow-wrap:break-word;
+}
+.zebra-project-page .zebra-desktop-case .zebra-copy p,
+.inni-project-page :is(.inni-overview-item p,.inni-case-copy p) {
+  margin:var(--card-spacing) 0 0;
+}
+.zebra-project-page .zebra-desktop-case .zebra-copy .zebra-team,
+.inni-project-page .inni-overview-team {
+  margin-top:24px!important;
+}
+/* Existing hints use the common interface component, including 12/16 px. */
+/* Let rows grow naturally with the copy. Retain the grid's column widths,
+   horizontal padding, placement and visual panel dimensions. */
+body.zebra-project-page .zebra-desktop-case > .zebra-copy,
+.inni-project-page :is(.inni-overview,.inni-case-copy),
+.inni-project-page .inni-color-screen .inni-case-copy {
+  height:auto;
+  min-height:0;
+  padding-block:24px;
+  row-gap:24px;
+  align-content:start;
+  align-items:start;
+}
+/* Preserve the requested 32px intro-to-moodboard gap in Zebra Hero. */
+body.zebra-project-page .zebra-desktop-case > .zebra-copy:has(> h1.zebra-section-name) {
+  padding-bottom:32px;
+}
+
+/* Shared desktop rhythm. Only editorial text sections participate; artwork,
+   specimen panels, carousels and their existing gaps are untouched. */
+@media (min-width:801px) {
+  :is(.zebra-project-page,.inni-project-page) {
+    --case-visual-text-gap:48px;
+    --case-heading-copy-gap:var(--card-spacing,12px);
+    --case-text-block-gap:24px;
+  }
+  body.zebra-project-page .zebra-desktop-case > .zebra-copy,
+  body.zebra-project-page .zebra-desktop-case > .zebra-copy:has(> h1.zebra-section-name),
+  .inni-project-page :is(.inni-overview,.inni-case-copy),
+  .inni-project-page .inni-color-screen .inni-case-copy {
+    height:auto;
+    min-height:0;
+    padding-block:var(--case-visual-text-gap);
+    row-gap:var(--case-text-block-gap);
+  }
+  .zebra-project-page .zebra-desktop-case .zebra-copy p,
+  .inni-project-page :is(.inni-overview-item p,.inni-case-copy p) {
+    margin-block-start:var(--case-heading-copy-gap);
+  }
+  .zebra-project-page .zebra-desktop-case .zebra-copy .zebra-team,
+  .inni-project-page .inni-overview-team {
+    margin-top:var(--case-text-block-gap)!important;
+  }
+}

@@ -1,0 +1,207 @@
+/* Ai works — reuse the approved shared layout. */
+.menu > .all-works:not(:hover) { background: #E89BC5; }
+.menu > a:nth-child(2):not(:hover) { background: #79CBE4; }
+.menu > a:nth-child(3):not(:hover) { background: #FFBE45; }
+.menu > a:nth-child(4)[aria-current="page"] { background: var(--paper); }
+
+
+/* Salmon: continuous mixed-media loop like Yandex / Slavmo. */
+.salmon-strip {
+  --salmon-width: calc(1253.333 * var(--u));
+  --salmon-height: calc(705 * var(--u));
+  --salmon-gap: calc(17 * var(--u));
+  overflow: hidden;
+  gap: 0;
+}
+.salmon-track {
+  display: flex;
+  flex: none;
+  width: max-content;
+  animation: salmon-loop 32s linear infinite;
+  will-change: transform;
+}
+.salmon-sequence {
+  display: flex;
+  flex: none;
+  gap: var(--salmon-gap);
+  padding-right: var(--salmon-gap);
+}
+.salmon-sequence img,
+.salmon-sequence video {
+  display: block;
+  flex: none;
+  width: var(--salmon-width);
+  height: var(--salmon-height);
+  object-fit: cover;
+  background: #000;
+}
+@keyframes salmon-loop {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.salmon-strip:hover .salmon-track,
+.salmon-strip:focus-visible .salmon-track {
+  animation-play-state: paused;
+}
+@media (max-width: 800px) {
+  .salmon-strip {
+    --salmon-width: calc((100vw - 24px) * .83);
+    --salmon-height: calc((100vw - 24px) * .83 * 9 / 16);
+    --salmon-gap: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .salmon-strip { overflow-x: auto; }
+  .salmon-track { animation: none; will-change: auto; }
+  .salmon-sequence[aria-hidden="true"] { display: none; }
+}
+
+
+/* Pari: continuous image loop like Yandex / Slavmo. */
+.pari-strip {
+  --pari-width: calc(1253.333 * var(--u));
+  --pari-height: calc(705 * var(--u));
+  --pari-gap: calc(17 * var(--u));
+  overflow: hidden;
+  gap: 0;
+}
+.pari-track {
+  display: flex;
+  flex: none;
+  width: max-content;
+  animation: pari-loop 32s linear infinite;
+  will-change: transform;
+}
+.pari-sequence {
+  display: flex;
+  flex: none;
+  gap: var(--pari-gap);
+  padding-right: var(--pari-gap);
+}
+.pari-sequence img {
+  display: block;
+  flex: none;
+  width: var(--pari-width);
+  height: var(--pari-height);
+  object-fit: cover;
+  background: #000;
+}
+@keyframes pari-loop {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.pari-strip:hover .pari-track,
+.pari-strip:focus-visible .pari-track {
+  animation-play-state: paused;
+}
+@media (max-width: 800px) {
+  .pari-strip {
+    --pari-width: calc((100vw - 24px) * .83);
+    --pari-height: calc((100vw - 24px) * .83 * 9 / 16);
+    --pari-gap: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pari-strip { overflow-x: auto; }
+  .pari-track { animation: none; will-change: auto; }
+  .pari-sequence[aria-hidden="true"] { display: none; }
+}
+
+
+/* PIK: continuous, seamless horizontal image loop. */
+.pik-strip {
+  --pik-width: calc(1253.333 * var(--u));
+  --pik-height: calc(705 * var(--u));
+  --pik-gap: calc(17 * var(--u));
+  overflow: hidden;
+  gap: 0;
+}
+.pik-track {
+  display: flex;
+  flex: none;
+  width: max-content;
+  animation: pik-loop 32s linear infinite;
+  will-change: transform;
+}
+.pik-sequence {
+  display: flex;
+  flex: none;
+  gap: var(--pik-gap);
+  padding-right: var(--pik-gap);
+}
+.pik-sequence img {
+  display: block;
+  flex: none;
+  width: var(--pik-width);
+  height: var(--pik-height);
+  object-fit: cover;
+}
+@keyframes pik-loop {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.pik-strip:hover .pik-track,
+.pik-strip:focus-visible .pik-track {
+  animation-play-state: paused;
+}
+@media (max-width: 800px) {
+  .pik-strip {
+    --pik-width: calc((100vw - 24px) * .83);
+    --pik-height: calc((100vw - 24px) * .83 * 9 / 16);
+    --pik-gap: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pik-strip { overflow-x: auto; }
+  .pik-track { animation: none; will-change: auto; }
+  .pik-sequence[aria-hidden="true"] { display: none; }
+}
+
+
+/* Generative Studies: continuous, seamless horizontal image loop. */
+.generative-strip {
+  --generative-height: calc(705 * var(--u));
+  --generative-gap: calc(17 * var(--u));
+  overflow: hidden;
+  gap: 0;
+}
+.generative-track {
+  display: flex;
+  flex: none;
+  width: max-content;
+  animation: generative-loop 64s linear infinite;
+  will-change: transform;
+}
+.generative-sequence {
+  display: flex;
+  flex: none;
+  gap: var(--generative-gap);
+  padding-right: var(--generative-gap);
+}
+.generative-sequence img {
+  display: block;
+  flex: none;
+  width: auto;
+  height: var(--generative-height);
+  object-fit: contain;
+  background: #000;
+}
+@keyframes generative-loop {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.generative-strip:hover .generative-track,
+.generative-strip:focus-visible .generative-track {
+  animation-play-state: paused;
+}
+@media (max-width: 800px) {
+  .generative-strip {
+    --generative-height: calc((100vw - 24px) * .83 * 9 / 16);
+    --generative-gap: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .generative-strip { overflow-x: auto; }
+  .generative-track { animation: none; will-change: auto; }
+  .generative-sequence[aria-hidden="true"] { display: none; }
+}
